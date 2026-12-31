@@ -94,7 +94,7 @@ def main():
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. Standalone All-Tab Text Matching (Result Cards + Entity / Knowledge Panels)
+    # 5. Standalone All-Tab Text Matching (Result Cards + Knowledge Panels & Profiles)
     browser_lines.append(
         "! 5. Hide All-Tab Result Cards & Knowledge Panels Matching Blocked Domains or Terms"
     )
@@ -110,9 +110,9 @@ def main():
             browser_lines.append(
                 f"{search_engines}##{all_tab_cards}:has-text(/{escaped_term}/i)"
             )
-            # Also hide Knowledge Graph Profiles & Facts sidebar when the search query itself matches
+            # Match page <title> (e.g. "sophie rain - Google Search") to hide Knowledge Graph sidebar & Profiles box
             browser_lines.append(
-                f'google.com##body:has(textarea[name="q"]:has-text(/{escaped_term}/i), input[name="q"][value*="{term}" i]) :is(#rhs, .kp-wholepage, .HdbW6, .eA0Zlc, .liYKde, .osrp-blk)'
+                f"google.com##html:has(title:has-text(/{escaped_term}/i)) :is(#rhs, div.MjjYud:has-text(/^Profiles/), div.kp-wholepage, div.HdbW6, div.eA0Zlc, div.liYKde, div.osrp-blk)"
             )
 
     write_file("filters.txt", browser_lines)
