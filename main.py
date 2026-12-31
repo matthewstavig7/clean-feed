@@ -33,7 +33,7 @@ def main():
 
     # --- OUTPUT 2: 100% Native Zero-Lag Browser Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = "div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
+    link_cards = "div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -47,12 +47,20 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide search links, images & videos pointing to blocked DNS domains (Native CSS - 0ms)
+    # 2. Hide search links, redirects & video cards for blocked domains (Native CSS - 0ms)
     if domains:
-        browser_lines.append("! 2. Hide Search Links Pointing to Blocked DNS Domains")
+        browser_lines.append("! 2. Hide Search Links, Redirects & Video Cards for Blocked Domains")
         for d in domains:
-            browser_lines.append(f'{search_engines}##{link_cards}:has(a[href*="{d}" i])')
+            root_name = d.split(".")[0]
+            browser_lines.append(
+                f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
+            )
         browser_lines.append("")
+
+    # 2b. Hide Google's DMCA / LumenDatabase copyright removal notices (Native CSS - 0ms)
+    browser_lines.append("! 2b. Hide DMCA Copyright Removal Notices")
+    browser_lines.append('google.com##div#ofr, div.card-section:has(a[href*="lumendatabase.org" i]), div.uzjuOe:has(a[href*="lumendatabase.org" i])')
+    browser_lines.append("")
 
     # 3. Block search URLs AND hide matching image/video tiles natively (0ms overhead)
     all_search_blocks = sorted(set(searches) | set(thirst))
@@ -64,17 +72,15 @@ def main():
                 spaced_slug = "-".join(parts)
                 under_slug = "_".join(parts)
                 joined = "".join(parts)
-                # Block direct page & background search requests
                 browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
                 browser_lines.append(f"*{joined}*$document,xmlhttprequest")
-                # Strip image tiles, video rows & links matching the name/phrase before rendering
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], [data-href*="{spaced_slug}" i], [data-href*="{joined}" i], img[alt*="{term}" i], a[aria-label*="{term}" i])'
                 )
             elif len(term) >= 4:
                 browser_lines.append(f"*{term}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], [data-href*="{term}" i], img[alt*="{term}" i], a[aria-label*="{term}" i])'
                 )
         browser_lines.append("")
 
@@ -86,3 +92,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
