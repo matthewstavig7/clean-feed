@@ -54,20 +54,31 @@ def main():
             browser_lines.append(f'{search_engines}##{link_cards}:has(a[href*="{d}" i])')
         browser_lines.append("")
 
-    # 3. Block specific search queries & URLs (Native Network Rules - 0ms)
+    # 3. Block search URLs AND hide matching image/video tiles natively (0ms overhead)
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
-        browser_lines.append("! 3. Search Query & URL Path Blocks")
+        browser_lines.append("! 3. Search Query Blocks & Native Image/Video Tile Hiding")
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
-                browser_lines.append(f"*{'*'.join(parts)}*$document")
-                browser_lines.append(f"*{''.join(parts)}*$document")
+                spaced_slug = "-".join(parts)
+                under_slug = "_".join(parts)
+                joined = "".join(parts)
+                # Block direct page & background search requests
+                browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
+                browser_lines.append(f"*{joined}*$document,xmlhttprequest")
+                # Strip image tiles, video rows & links matching the name/phrase before rendering
+                browser_lines.append(
+                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
+                )
             elif len(term) >= 4:
-                browser_lines.append(f"*{term}*$document")
+                browser_lines.append(f"*{term}*$document,xmlhttprequest")
+                browser_lines.append(
+                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
+                )
         browser_lines.append("")
 
-    # 4. Hide ONLY images explicitly blurred by HaramBlur (never touches Halal View or search cards)
+    # 4. Hide ONLY images explicitly blurred by HaramBlur
     browser_lines.append("! 4. Hide Blurred Images Only")
     browser_lines.append('*##img[style*="blur("], video[style*="blur("]')
 
