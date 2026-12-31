@@ -31,12 +31,12 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
+    # --- OUTPUT 2: Ultra-Fast Browser Companion Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
     link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
-        "! Title: Zero-Lag AdGuard Home Companion Filter",
+        "! Title: Ultra-Fast AdGuard Home Companion Filter",
         "! Expires: 12 hours",
         f"! Domains Hidden: {len(domains)} | Search Blocks: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
@@ -47,25 +47,25 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide individual search & video cards for blocked domains
+    # 2. Single combined native CSS selector for ALL blocked domains
     if domains:
-        browser_lines.append("! 2. Hide Individual Search & Video Cards for Blocked Domains")
+        domain_conditions = []
         for d in domains:
+            domain_conditions.append(f'a[href*="{d}" i]')
+            domain_conditions.append(f'[data-href*="{d}" i]')
             root_name = d.split(".")[0]
             if len(root_name) >= 5:
-                browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
-                )
-            else:
-                browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
-                )
+                domain_conditions.append(f'a[aria-label*="{root_name}" i]')
+                domain_conditions.append(f'img[alt*="{root_name}" i]')
+        browser_lines.append("! 2. Single-Pass Native CSS Domain Hider")
+        browser_lines.append(f'{search_engines}##{link_cards}:has({", ".join(domain_conditions)})')
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles
+    # 3. Network search-bar blocks + single-pass native CSS tile hider
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
-        browser_lines.append("! 3. Search Query Blocks & Individual Image/Video Tile Hiding")
+        browser_lines.append("! 3. Network Search Blocks & Single-Pass Tile Hider")
+        tile_conditions = []
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
@@ -74,19 +74,26 @@ def main():
                 joined = "".join(parts)
                 browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
                 browser_lines.append(f"*{joined}*$document,xmlhttprequest")
-                browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
-                )
+                tile_conditions.extend([
+                    f'a[href*="{spaced_slug}" i]',
+                    f'a[href*="{under_slug}" i]',
+                    f'a[href*="{joined}" i]',
+                    f'img[alt*="{term}" i]'
+                ])
             elif len(term) >= 5:
                 browser_lines.append(f"*{term}*$document,xmlhttprequest")
-                browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
-                )
+                tile_conditions.extend([
+                    f'a[href*="{term}" i]',
+                    f'img[alt*="{term}" i]'
+                ])
+        if tile_conditions:
+            browser_lines.append(f'{search_engines}##{link_cards}:has({", ".join(tile_conditions)})')
         browser_lines.append("")
 
-    # 4. Hide Google "Short videos" carousels & Short Videos tab (Reels / TikTok / Shorts)
+    # 4. Hide Google "Short videos" shelf & Short Videos tab
     browser_lines.append("! 4. Hide Short Videos in Google Search")
-    browser_lines.append('google.com##div.MjjYud:has(span:has-text(/^Short videos$/i)), g-section-with-header:has(span:has-text(/^Short videos$/i)), div[role="listitem"]:has(a[href*="udm=39"])')
+    browser_lines.append('google.com##div.MjjYud:has(span:has-text(/^Short videos$/i), div[role="heading"]:has-text(/^Short videos$/i)), g-section-with-header:has(span:has-text(/^Short videos$/i), div[role="heading"]:has-text(/^Short videos$/i)), div[role="listitem"]:has(span:has-text(/^Short videos$/i)), a[href*="udm=39"]')
+    browser_lines.append('*://https://google.com')
 
     write_file("filters.txt", browser_lines)
 
