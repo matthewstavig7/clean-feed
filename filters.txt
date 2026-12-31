@@ -1,5 +1,5 @@
-! Title: Pure Uniform Generic Search Filter (Part A Only)
-! Version: v1.01 (Built: 2026-12-31 21:15 UTC)
+! Title: Pure Uniform Generic Search Filter (v1.02)
+! Version: v1.02 (Built: 2026-12-31 21:26 UTC)
 ! Expires: 12 hours
 ! Domains: 8 | Searches: 2 | Thirst Terms: 8
 
