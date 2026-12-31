@@ -1,5 +1,4 @@
 import os
-import re
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -32,13 +31,12 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Zero-Overlap Browser Companion Filter ---
+    # --- OUTPUT 2: 100% Native Zero-Lag Browser Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    social_feeds = "reddit.com,x.com"
-    search_cards = "div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
+    link_cards = "div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
 
     browser_lines = [
-        "! Title: AdGuard Home Companion Browser Filter",
+        "! Title: Zero-Lag AdGuard Home Companion Filter",
         "! Expires: 12 hours",
         f"! Domains Hidden: {len(domains)} | Search Blocks: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
@@ -49,17 +47,18 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide search links, sublinks, images & videos pointing to blocked DNS domains
+    # 2. Hide search links, images & videos pointing to blocked DNS domains (Native CSS - 0ms)
     if domains:
-        browser_lines.append("! 2. Hide Search Links & Sublinks Pointing to Blocked DNS Domains")
+        browser_lines.append("! 2. Hide Search Links Pointing to Blocked DNS Domains")
         for d in domains:
-            browser_lines.append(f'{search_engines}##{search_cards}:has(a[href*="{d}" i])')
+            browser_lines.append(f'{search_engines}##{link_cards}:has(a[href*="{d}" i])')
         browser_lines.append("")
 
-    # 3. Block specific search queries & URLs (auto-expands spaced & no-space names)
-    if searches:
+    # 3. Block specific search queries & URLs (Native Network Rules - 0ms)
+    all_search_blocks = sorted(searches | thirst)
+    if all_search_blocks:
         browser_lines.append("! 3. Search Query & URL Path Blocks")
-        for term in searches:
+        for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
                 browser_lines.append(f"*{'*'.join(parts)}*$document")
@@ -68,20 +67,9 @@ def main():
                 browser_lines.append(f"*{term}*$document")
         browser_lines.append("")
 
-    # 4. Hide thirst-trap & softcore bait cards
-    if thirst:
-        escaped_thirst = "|".join(re.escape(t) for t in thirst)
-        browser_lines.append("! 4. Thirst-Trap & Softcore Bait Removal")
-        browser_lines.append(f"{search_engines}#?#{search_cards}:has-text(/\\b({escaped_thirst})\\b/i)")
-        browser_lines.append(f"{social_feeds}#?#article, shreddit-post:has-text(/\\b({escaped_thirst})\\b/i)")
-        for t in thirst:
-            browser_lines.append(f'{search_engines}##div[data-ri]:has(img[alt*="{t}" i]), div[data-id]:has(img[alt*="{t}" i])')
-        browser_lines.append("")
-
-    # 5. Complete removal for Layer 3 Visual AI (Halal View / HaramBlur)
-    browser_lines.append("! 5. Complete Removal for Layer 3 Visual AI Flags")
-    browser_lines.append('*##img[style*="blur("], video[style*="blur("], [class*="haramblur" i], [class*="halal" i]')
-    browser_lines.append(f'{search_engines},{social_feeds}##div.MjjYud > div:has([style*="blur("], [class*="halal" i]), div[data-ri]:has([style*="blur("], [class*="halal" i]), div[data-id]:has([style*="blur("], [class*="halal" i]), article:has([style*="blur("], [class*="halal" i]), shreddit-post:has([style*="blur("], [class*="halal" i])')
+    # 4. Hide ONLY images explicitly blurred by HaramBlur (never touches Halal View or search cards)
+    browser_lines.append("! 4. Hide Blurred Images Only")
+    browser_lines.append('*##img[style*="blur("], video[style*="blur("]')
 
     write_file("filters.txt", browser_lines)
 
