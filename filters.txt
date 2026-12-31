@@ -1,68 +1,29 @@
-! Title: High-Precision Explicit & Media Filter
+! Title: AdGuard Home Companion Browser Filter
 ! Expires: 12 hours
-! Active Terms: 16 | Exempt Sites: 1
+! Domains Hidden: 0 | Search Blocks: 2 | Thirst Terms: 8
 
 ! 1. Website Exceptions
 @@||github.com^$document
 @@||github.com^$elemhide
 
-! 2. Remove Individual Search Cards & Social Posts (Safe Inner Selectors)
-google.com,bing.com,duckduckgo.com#?#div.tF2Cxc, li.b_algo:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
-reddit.com,x.com#?#article, shreddit-post:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
-google.com,bing.com,duckduckgo.com#?#div.card-section, div#ofr:has-text(/Digital Millennium Copyright Act|LumenDatabase\.org/i)
+! 3. Search Query & URL Path Blocks
+*adriana*chechik*$document
+*adrianachechik*$document
+*sophie*rain*$document
+*sophierain*$document
 
-! 3. Blank Matching Webpages
-~github.com,~google.com,~bing.com,~duckduckgo.com,~reddit.com,~x.com#?#body:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
+! 4. Thirst-Trap & Softcore Bait Removal
+google.com,bing.com,duckduckgo.com#?#div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has-text(/\b(bikini\ haul|boudoir\ shoot|micro\ bikini|see\ through\ try\ on|softcore|thirst\ trap|thirst\ traps|wardrobe\ malfunction)\b/i)
+reddit.com,x.com#?#article, shreddit-post:has-text(/\b(bikini\ haul|boudoir\ shoot|micro\ bikini|see\ through\ try\ on|softcore|thirst\ trap|thirst\ traps|wardrobe\ malfunction)\b/i)
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="bikini haul" i]), div[data-id]:has(img[alt*="bikini haul" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="boudoir shoot" i]), div[data-id]:has(img[alt*="boudoir shoot" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="micro bikini" i]), div[data-id]:has(img[alt*="micro bikini" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="see through try on" i]), div[data-id]:has(img[alt*="see through try on" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="softcore" i]), div[data-id]:has(img[alt*="softcore" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="thirst trap" i]), div[data-id]:has(img[alt*="thirst trap" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="thirst traps" i]), div[data-id]:has(img[alt*="thirst traps" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="wardrobe malfunction" i]), div[data-id]:has(img[alt*="wardrobe malfunction" i])
 
-! 4. Video Tab & Video Card Removal
-google.com,bing.com,duckduckgo.com,youtube.com#?#div.sATSHe, div.PmEWq, video-voyager, ytd-video-renderer:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
-
-! 5. Native Zero-Flash Image & Video Link Hiding
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="adult-entertainer" i], a[href*="adult_entertainer" i]), video-voyager:has(a[href*="adult-entertainer" i], a[href*="adult_entertainer" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="adult entertainer" i]), div[data-id]:has(img[alt*="adult entertainer" i])
-~github.com##img[alt*="adult entertainer" i], img[title*="adult entertainer" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="adult-film-actor" i], a[href*="adult_film_actor" i]), video-voyager:has(a[href*="adult-film-actor" i], a[href*="adult_film_actor" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="adult film actor" i]), div[data-id]:has(img[alt*="adult film actor" i])
-~github.com##img[alt*="adult film actor" i], img[title*="adult film actor" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="adult-film-actress" i], a[href*="adult_film_actress" i]), video-voyager:has(a[href*="adult-film-actress" i], a[href*="adult_film_actress" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="adult film actress" i]), div[data-id]:has(img[alt*="adult film actress" i])
-~github.com##img[alt*="adult film actress" i], img[title*="adult film actress" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="cam-model" i], a[href*="cam_model" i]), video-voyager:has(a[href*="cam-model" i], a[href*="cam_model" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="cam model" i]), div[data-id]:has(img[alt*="cam model" i])
-~github.com##img[alt*="cam model" i], img[title*="cam model" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="camgirl" i], a[href*="camgirl" i]), video-voyager:has(a[href*="camgirl" i], a[href*="camgirl" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="camgirl" i]), div[data-id]:has(img[alt*="camgirl" i])
-~github.com##img[alt*="camgirl" i], img[title*="camgirl" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="erotica" i], a[href*="erotica" i]), video-voyager:has(a[href*="erotica" i], a[href*="erotica" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="erotica" i]), div[data-id]:has(img[alt*="erotica" i])
-~github.com##img[alt*="erotica" i], img[title*="erotica" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="hardcore-porn" i], a[href*="hardcore_porn" i]), video-voyager:has(a[href*="hardcore-porn" i], a[href*="hardcore_porn" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="hardcore porn" i]), div[data-id]:has(img[alt*="hardcore porn" i])
-~github.com##img[alt*="hardcore porn" i], img[title*="hardcore porn" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="leaked-photos" i], a[href*="leaked_photos" i]), video-voyager:has(a[href*="leaked-photos" i], a[href*="leaked_photos" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="leaked photos" i]), div[data-id]:has(img[alt*="leaked photos" i])
-~github.com##img[alt*="leaked photos" i], img[title*="leaked photos" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="leaked-video" i], a[href*="leaked_video" i]), video-voyager:has(a[href*="leaked-video" i], a[href*="leaked_video" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="leaked video" i]), div[data-id]:has(img[alt*="leaked video" i])
-~github.com##img[alt*="leaked video" i], img[title*="leaked video" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="nsfw" i], a[href*="nsfw" i]), video-voyager:has(a[href*="nsfw" i], a[href*="nsfw" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="nsfw" i]), div[data-id]:has(img[alt*="nsfw" i])
-~github.com##img[alt*="nsfw" i], img[title*="nsfw" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="nudes" i], a[href*="nudes" i]), video-voyager:has(a[href*="nudes" i], a[href*="nudes" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="nudes" i]), div[data-id]:has(img[alt*="nudes" i])
-~github.com##img[alt*="nudes" i], img[title*="nudes" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="porn-star" i], a[href*="porn_star" i]), video-voyager:has(a[href*="porn-star" i], a[href*="porn_star" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="porn star" i]), div[data-id]:has(img[alt*="porn star" i])
-~github.com##img[alt*="porn star" i], img[title*="porn star" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="pornstar" i], a[href*="pornstar" i]), video-voyager:has(a[href*="pornstar" i], a[href*="pornstar" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="pornstar" i]), div[data-id]:has(img[alt*="pornstar" i])
-~github.com##img[alt*="pornstar" i], img[title*="pornstar" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="sex-tape" i], a[href*="sex_tape" i]), video-voyager:has(a[href*="sex-tape" i], a[href*="sex_tape" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="sex tape" i]), div[data-id]:has(img[alt*="sex tape" i])
-~github.com##img[alt*="sex tape" i], img[title*="sex tape" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="webcam-model" i], a[href*="webcam_model" i]), video-voyager:has(a[href*="webcam-model" i], a[href*="webcam_model" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="webcam model" i]), div[data-id]:has(img[alt*="webcam model" i])
-~github.com##img[alt*="webcam model" i], img[title*="webcam model" i]
-google.com,bing.com,duckduckgo.com##div.sATSHe:has(a[href*="xxx" i], a[href*="xxx" i]), video-voyager:has(a[href*="xxx" i], a[href*="xxx" i])
-google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="xxx" i]), div[data-id]:has(img[alt*="xxx" i])
-~github.com##img[alt*="xxx" i], img[title*="xxx" i]
+! 5. Complete Removal for Layer 3 Visual AI Flags
+*##img[style*="blur("], video[style*="blur("], [class*="haramblur" i], [class*="halal" i]
+google.com,bing.com,duckduckgo.com,reddit.com,x.com##div.MjjYud > div:has([style*="blur("], [class*="halal" i]), div[data-ri]:has([style*="blur("], [class*="halal" i]), div[data-id]:has([style*="blur("], [class*="halal" i]), article:has([style*="blur("], [class*="halal" i]), shreddit-post:has([style*="blur("], [class*="halal" i])
