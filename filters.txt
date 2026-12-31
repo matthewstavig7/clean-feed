@@ -6,9 +6,10 @@
 @@||github.com^$document
 @@||github.com^$elemhide
 
-! 2. Remove Individual Cards on Search & Social Feeds
-google.com,bing.com,duckduckgo.com#?#div.g, div.tF2Cxc, div.N54PNb, li.b_algo:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
+! 2. Remove Individual Search Cards & Social Posts (Safe Inner Selectors)
+google.com,bing.com,duckduckgo.com#?#div.tF2Cxc, li.b_algo:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
 reddit.com,x.com#?#article, shreddit-post:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
+google.com,bing.com,duckduckgo.com#?#div.card-section, div#ofr:has-text(/Digital Millennium Copyright Act|LumenDatabase\.org/i)
 
 ! 3. Blank Matching Webpages
 ~github.com,~google.com,~bing.com,~duckduckgo.com,~reddit.com,~x.com#?#body:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
