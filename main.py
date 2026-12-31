@@ -34,7 +34,7 @@ def main():
 
     # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
     google_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager)"
-    bing_cards = ":is(li.b_algo, li.b_ans, div.iuscp, div.dg_u, div.mc_vtvc)"
+    bing_cards = ":is(li.b_algo, li.b_ans, div.iuscp, div.dg_u, div.mc_vtvc, div.mc_fgvc_u, div.mc_vtvc_con_rc, div.vr_item)"
     ddg_cards = ':is(article[data-testid="result"], li[data-layout="organic"], div.tile--img, div.tile--vid, div[data-ri], div[data-id])'
     all_cards = f":is({google_cards}, {bing_cards}, {ddg_cards})"
     search_engines = "google.com,bing.com,duckduckgo.com"
@@ -101,9 +101,9 @@ def main():
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. All-Tab Text Matching on Result Cards & Knowledge/Profile Sidebars (Google + Bing + DDG)
-    browser_lines.append("! 5. Hide All-Tab Cards & Knowledge Sidebars Matching Blocked Domains or Terms")
-    text_cards = ':is(div.tF2Cxc, div.N54PNb, div#rhs, li.b_algo, li.b_ans, ol#b_context, div.b_entityTP, article[data-testid="result"], section[data-testid="about"], div.module--about)'
+    # 5. All-Tab & Video Text Matching on Result Cards & Knowledge/Profile Sidebars (Google + Bing + DDG)
+    browser_lines.append("! 5. Hide All-Tab Cards, Video Cards & Knowledge Sidebars Matching Blocked Domains or Terms")
+    text_cards = ':is(div.tF2Cxc, div.N54PNb, div#rhs, li.b_algo, li.b_ans, ol#b_context, div.b_entityTP, div.mc_vtvc, div.mc_fgvc_u, div.vr_item, article[data-testid="result"], section[data-testid="about"], div.module--about)'
     for d in domains:
         escaped_d = re.escape(d)
         browser_lines.append(
@@ -119,7 +119,7 @@ def main():
 
     # 6. Hide Related-Search Suggestion Chips (Google + Bing + DDG)
     browser_lines.append("! 6. Hide Suggestion Chips for Blocked Domains & Terms")
-    chip_bars = f'{search_engines}##:is(div.IUOThf, div.CJ85cc, g-scrolling-carousel, div.b_rs, ul.b_vList, div.dg_b, div.related-searches)'
+    chip_bars = f'{search_engines}##:is(div.IUOThf, div.CJ85cc, g-scrolling-carousel, div.b_rs, ul.b_vList, ul.b_hList, div.dg_b, div.irhc, div.b_car, div.vr_rc, div.related-searches)'
     for d in domains:
         root_name = d.split(".")[0]
         if len(root_name) >= 5:
