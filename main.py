@@ -33,7 +33,7 @@ def main():
 
     # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
+    link_cards = ":is(div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -84,7 +84,7 @@ def main():
                 )
         browser_lines.append("")
 
-    # 4. Remove the entire Short Videos shelf (thumbnails, text & header)
+    # 4. Remove the entire Short Videos shelf
     browser_lines.append("! 4. Remove Entire Short Videos Shelf")
     browser_lines.append('google.com##div.MjjYud:has(.VaiWld)')
 
