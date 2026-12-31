@@ -2,9 +2,11 @@ name: Auto-Update Filter Lists
 on:
   push:
     paths:
-      - 'terms.txt'
-      - 'exceptions.txt'
+      - '*.txt'
       - '*.py'
+    paths-ignore:
+      - 'dns_blocklist.txt'
+      - 'filters.txt'
   schedule:
     - cron: '0 */12 * * *'
   workflow_dispatch:
@@ -23,6 +25,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add filters.txt media_filters.txt
-          git commit -m "Rebuild core and media filters" || exit 0
+          git add dns_blocklist.txt filters.txt
+          git commit -m "Rebuild DNS and browser lists" || exit 0
           git push
