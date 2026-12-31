@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.00"
+VERSION = "v1.03"
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -40,8 +40,8 @@ def main():
 
     # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    not_search_bar = ':not(header *, nav *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *)'
-    not_search_wrapper = ':not([role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [id*="searchbox"], [id*="searchform"], .acp-wrap)'
+    not_search_bar = ':not(header *, nav *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *)'
+    not_search_wrapper = ':not([role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [id*="searchbox"], [id*="searchform"], .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
     generic_containers = f":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
