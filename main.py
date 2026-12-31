@@ -33,7 +33,8 @@ def main():
 
     # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = ":is(div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
+    # Innermost div.MjjYud catches all organic text links on Google's All tab safely
+    link_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
