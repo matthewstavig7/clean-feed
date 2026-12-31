@@ -35,18 +35,16 @@ def main():
 
     # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    generic_containers = ":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid])"
+    # Exclude header, nav, form, and [role="search"] so live autocomplete never hides the search bar!
+    not_search_bar = ':not(header *, nav *, form *, [role="search"] *)'
+    generic_containers = f":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]){not_search_bar}"
 
     browser_lines = [
         "! Title: Pure Generic Universal Search Filter (Part A Only)",
         "! Expires: 12 hours",
         f"! Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
-        "! A1. Website & Search Autocomplete Exceptions (Prevents Search Bar Glitches)",
-        "@@||https://duckduckgo.com^",
-        "@@||https://google.com^",
-        "@@||https://bing.com",
-        "@@||https://brave.com",
+        "! A1. Website Exceptions",
     ]
     for d in exceptions:
         browser_lines.append(f"@@||{d}^$document")
@@ -60,11 +58,11 @@ def main():
             root_name = d.split(".")[0]
             escaped_d = re.escape(d)
             if len(root_name) >= 5:
-                attr_match = f'a[href*="{d}" i], [data-href*="{d}" i], a[title*="{root_name}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i], img[src*="{root_name}" i], img[data-src*="{root_name}" i]'
+                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], a[title*="{root_name}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i], img[src*="{root_name}" i], img[data-src*="{root_name}" i]){not_search_bar}'
             else:
-                attr_match = f'a[href*="{d}" i], [data-href*="{d}" i], a[title*="{d}" i], img[src*="{d}" i]'
+                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], a[title*="{d}" i], img[src*="{d}" i]){not_search_bar}'
             browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
-            browser_lines.append(f"{search_engines}##:is({attr_match}):upward(3)")
+            browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
             browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
         browser_lines.append("")
 
@@ -78,15 +76,15 @@ def main():
                 under_slug = "_".join(parts)
                 joined = "".join(parts)
                 escaped_term = re.escape(term)
-                attr_match = f'a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{spaced_slug}" i], img[src*="{joined}" i]'
+                attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{spaced_slug}" i], img[src*="{joined}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
-                browser_lines.append(f"{search_engines}##:is({attr_match}):upward(3)")
+                browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
                 browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
             elif len(term) >= 5:
                 escaped_term = re.escape(term)
-                attr_match = f'a[href*="{term}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i]'
+                attr_match = f':is(a[href*="{term}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
-                browser_lines.append(f"{search_engines}##:is({attr_match}):upward(3)")
+                browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
                 browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
 
     write_file("filters.txt", browser_lines)
