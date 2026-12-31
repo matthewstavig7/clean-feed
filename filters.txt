@@ -46,3 +46,6 @@ google.com,bing.com,duckduckgo.com##:is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq
 *wardrobe*malfunction*$document,xmlhttprequest
 *wardrobemalfunction*$document,xmlhttprequest
 google.com,bing.com,duckduckgo.com##:is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="wardrobe-malfunction" i], a[href*="wardrobe_malfunction" i], a[href*="wardrobemalfunction" i], img[alt*="wardrobe malfunction" i])
+
+! 4. Hide Short Videos in Google Search
+google.com##div.MjjYud:has(span:has-text(/^Short videos$/i)), g-section-with-header:has(span:has-text(/^Short videos$/i)), div[role="listitem"]:has(a[href*="udm=39"])
