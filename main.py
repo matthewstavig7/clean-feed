@@ -1,5 +1,4 @@
 import os
-import re
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -32,9 +31,10 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
+    # --- OUTPUT 2: Fixed :is(...):has(...) Zero-Lag Browser Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = "div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
+    # :is(...) attaches :has(...) to EVERY selector in the list
+    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -48,26 +48,20 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide individual search & video cards for blocked domains (checks href, aria-label, alt, AND visible site label)
+    # 2. Hide ONLY individual search & video cards matching a blocked domain
     if domains:
         browser_lines.append("! 2. Hide Individual Search & Video Cards for Blocked Domains")
         for d in domains:
             root_name = d.split(".")[0]
             if len(root_name) >= 5:
-                escaped_root = re.escape(root_name)
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i], span.VuuXrf:has-text(/\\b{escaped_root}\\b/i), cite:has-text(/\\b{escaped_root}\\b/i))'
+                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
                 )
             else:
                 browser_lines.append(
                     f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
                 )
         browser_lines.append("")
-
-    # 2b. Hide Google's DMCA / LumenDatabase copyright notices across All, Images & Videos
-    browser_lines.append("! 2b. Hide DMCA Copyright Removal Notices (All, Images & Videos)")
-    browser_lines.append('google.com##div#ofr, p#ofr, div.card-section:has(a[href*="lumendatabase.org" i]), div.uzjuOe:has(a[href*="lumendatabase.org" i]), p:has(a[href*="lumendatabase.org" i])')
-    browser_lines.append("")
 
     # 3. Block search URLs AND hide matching individual image/video tiles
     all_search_blocks = sorted(set(searches) | set(thirst))
@@ -82,12 +76,12 @@ def main():
                 browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
                 browser_lines.append(f"*{joined}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], [data-href*="{spaced_slug}" i], [data-href*="{joined}" i], img[alt*="{term}" i], a[aria-label*="{term}" i])'
+                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
                 )
-            elif len(term) >= 4:
+            elif len(term) >= 5:
                 browser_lines.append(f"*{term}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], [data-href*="{term}" i], img[alt*="{term}" i], a[aria-label*="{term}" i])'
+                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
 
     write_file("filters.txt", browser_lines)
