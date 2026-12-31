@@ -1,4 +1,4 @@
-! Title: Universal Zero-Lag Companion Filter
+! Title: Zero-Lag AdGuard Home Companion Filter
 ! Expires: 12 hours
 ! Domains Hidden: 8 | Search Blocks: 2 | Thirst Terms: 8
 
@@ -7,83 +7,83 @@
 @@||github.com^$elemhide
 
 ! 2. Hide Individual Search & Video Cards for Blocked Domains
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="aznude.com" i], [data-href*="aznude.com" i], a[aria-label*="aznude" i], img[alt*="aznude" i])
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="chaturbate.com" i], [data-href*="chaturbate.com" i], a[aria-label*="chaturbate" i], img[alt*="chaturbate" i])
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="fansly.com" i], [data-href*="fansly.com" i], a[aria-label*="fansly" i], img[alt*="fansly" i])
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="loyalfans.com" i], [data-href*="loyalfans.com" i], a[aria-label*="loyalfans" i], img[alt*="loyalfans" i])
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="manyvids.com" i], [data-href*="manyvids.com" i], a[aria-label*="manyvids" i], img[alt*="manyvids" i])
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="onlyfans.com" i], [data-href*="onlyfans.com" i], a[aria-label*="onlyfans" i], img[alt*="onlyfans" i])
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="sheeshfans.com" i], [data-href*="sheeshfans.com" i], a[aria-label*="sheeshfans" i], img[alt*="sheeshfans" i])
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="stripchat.com" i], [data-href*="stripchat.com" i], a[aria-label*="stripchat" i], img[alt*="stripchat" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="aznude.com" i], [data-href*="aznude.com" i], a[aria-label*="aznude" i], img[alt*="aznude" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="chaturbate.com" i], [data-href*="chaturbate.com" i], a[aria-label*="chaturbate" i], img[alt*="chaturbate" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="fansly.com" i], [data-href*="fansly.com" i], a[aria-label*="fansly" i], img[alt*="fansly" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="loyalfans.com" i], [data-href*="loyalfans.com" i], a[aria-label*="loyalfans" i], img[alt*="loyalfans" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="manyvids.com" i], [data-href*="manyvids.com" i], a[aria-label*="manyvids" i], img[alt*="manyvids" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="onlyfans.com" i], [data-href*="onlyfans.com" i], a[aria-label*="onlyfans" i], img[alt*="onlyfans" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="sheeshfans.com" i], [data-href*="sheeshfans.com" i], a[aria-label*="sheeshfans" i], img[alt*="sheeshfans" i])
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="stripchat.com" i], [data-href*="stripchat.com" i], a[aria-label*="stripchat" i], img[alt*="stripchat" i])
 
-! 3. Strict Search Query Blocks & Individual Tile Hiding
-*adriana%20chechik*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*adriana+chechik*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*adriana-chechik*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*adrianachechik*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="adriana-chechik" i], a[href*="adriana_chechik" i], a[href*="adrianachechik" i], img[alt*="adriana chechik" i])
-*bikini%20haul*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*bikini+haul*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*bikini-haul*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*bikinihaul*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="bikini-haul" i], a[href*="bikini_haul" i], a[href*="bikinihaul" i], img[alt*="bikini haul" i])
-*boudoir%20shoot*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*boudoir+shoot*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*boudoir-shoot*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*boudoirshoot*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="boudoir-shoot" i], a[href*="boudoir_shoot" i], a[href*="boudoirshoot" i], img[alt*="boudoir shoot" i])
-*micro%20bikini*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*micro+bikini*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*micro-bikini*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*microbikini*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="micro-bikini" i], a[href*="micro_bikini" i], a[href*="microbikini" i], img[alt*="micro bikini" i])
-*see%20through%20try%20on*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*see+through+try+on*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*see-through-try-on*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*seethroughtryon*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="see-through-try-on" i], a[href*="see_through_try_on" i], a[href*="seethroughtryon" i], img[alt*="see through try on" i])
-*softcore*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="softcore" i], img[alt*="softcore" i])
-*sophie%20rain*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*sophie+rain*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*sophie-rain*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*sophierain*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="sophie-rain" i], a[href*="sophie_rain" i], a[href*="sophierain" i], img[alt*="sophie rain" i])
-*thirst%20trap*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*thirst+trap*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*thirst-trap*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*thirsttrap*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="thirst-trap" i], a[href*="thirst_trap" i], a[href*="thirsttrap" i], img[alt*="thirst trap" i])
-*thirst%20traps*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*thirst+traps*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*thirst-traps*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*thirsttraps*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="thirst-traps" i], a[href*="thirst_traps" i], a[href*="thirsttraps" i], img[alt*="thirst traps" i])
-*wardrobe%20malfunction*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*wardrobe+malfunction*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*wardrobe-malfunction*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-*wardrobemalfunction*$document,subdocument,xmlhttprequest,other,domain=google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id]):has(a[href*="wardrobe-malfunction" i], a[href*="wardrobe_malfunction" i], a[href*="wardrobemalfunction" i], img[alt*="wardrobe malfunction" i])
+! 3. Search Query Blocks & Individual Image/Video Tile Hiding
+*adriana*chechik*$document,xmlhttprequest
+*adriana+chechik*$document,xmlhttprequest
+*adriana%20chechik*$document,xmlhttprequest
+*adrianachechik*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="adriana-chechik" i], a[href*="adriana_chechik" i], a[href*="adrianachechik" i], img[alt*="adriana chechik" i])
+*bikini*haul*$document,xmlhttprequest
+*bikini+haul*$document,xmlhttprequest
+*bikini%20haul*$document,xmlhttprequest
+*bikinihaul*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="bikini-haul" i], a[href*="bikini_haul" i], a[href*="bikinihaul" i], img[alt*="bikini haul" i])
+*boudoir*shoot*$document,xmlhttprequest
+*boudoir+shoot*$document,xmlhttprequest
+*boudoir%20shoot*$document,xmlhttprequest
+*boudoirshoot*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="boudoir-shoot" i], a[href*="boudoir_shoot" i], a[href*="boudoirshoot" i], img[alt*="boudoir shoot" i])
+*micro*bikini*$document,xmlhttprequest
+*micro+bikini*$document,xmlhttprequest
+*micro%20bikini*$document,xmlhttprequest
+*microbikini*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="micro-bikini" i], a[href*="micro_bikini" i], a[href*="microbikini" i], img[alt*="micro bikini" i])
+*see*through*try*on*$document,xmlhttprequest
+*see+through+try+on*$document,xmlhttprequest
+*see%20through%20try%20on*$document,xmlhttprequest
+*seethroughtryon*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="see-through-try-on" i], a[href*="see_through_try_on" i], a[href*="seethroughtryon" i], img[alt*="see through try on" i])
+*softcore*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="softcore" i], img[alt*="softcore" i])
+*sophie*rain*$document,xmlhttprequest
+*sophie+rain*$document,xmlhttprequest
+*sophie%20rain*$document,xmlhttprequest
+*sophierain*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="sophie-rain" i], a[href*="sophie_rain" i], a[href*="sophierain" i], img[alt*="sophie rain" i])
+*thirst*trap*$document,xmlhttprequest
+*thirst+trap*$document,xmlhttprequest
+*thirst%20trap*$document,xmlhttprequest
+*thirsttrap*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="thirst-trap" i], a[href*="thirst_trap" i], a[href*="thirsttrap" i], img[alt*="thirst trap" i])
+*thirst*traps*$document,xmlhttprequest
+*thirst+traps*$document,xmlhttprequest
+*thirst%20traps*$document,xmlhttprequest
+*thirsttraps*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="thirst-traps" i], a[href*="thirst_traps" i], a[href*="thirsttraps" i], img[alt*="thirst traps" i])
+*wardrobe*malfunction*$document,xmlhttprequest
+*wardrobe+malfunction*$document,xmlhttprequest
+*wardrobe%20malfunction*$document,xmlhttprequest
+*wardrobemalfunction*$document,xmlhttprequest
+google.com,bing.com,duckduckgo.com##:is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]):has(a[href*="wardrobe-malfunction" i], a[href*="wardrobe_malfunction" i], a[href*="wardrobemalfunction" i], img[alt*="wardrobe malfunction" i])
 
-! 4. Remove Short Videos Shelf
+! 4. Remove Entire Short Videos Shelf
 google.com##div.MjjYud:has(.VaiWld)
 
-! 5. Hide Individual Cards & Sidebars Mentioning Blocked Domains or Terms
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/aznude\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/chaturbate\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/fansly\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/loyalfans\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/manyvids\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/onlyfans\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/sheeshfans\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/stripchat\.com/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/adriana\ chechik/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/bikini\ haul/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/boudoir\ shoot/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/micro\ bikini/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/see\ through\ try\ on/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/softcore/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/sophie\ rain/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/thirst\ trap/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/thirst\ traps/i)
-google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com##:is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id]):has-text(/wardrobe\ malfunction/i)
+! 5. Hide Google All-Tab Cards & Sidebar Matching Blocked Domains or Terms
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/aznude\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/chaturbate\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/fansly\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/loyalfans\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/manyvids\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/onlyfans\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/sheeshfans\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/stripchat\.com/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/adriana\ chechik/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/bikini\ haul/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/boudoir\ shoot/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/micro\ bikini/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/see\ through\ try\ on/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/softcore/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/sophie\ rain/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/thirst\ trap/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/thirst\ traps/i)
+google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/wardrobe\ malfunction/i)
