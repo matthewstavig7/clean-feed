@@ -32,12 +32,12 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
-    search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
+    # --- OUTPUT 2: Silent Universal Zero-Lag Companion Filter ---
+    search_engines = "google.com,bing.com,duckduckgo.com,https://brave.com,yahoo.com,startpage.com"
+    universal_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id])"
 
     browser_lines = [
-        "! Title: Zero-Lag AdGuard Home Companion Filter",
+        "! Title: Silent Universal Companion Filter",
         "! Expires: 12 hours",
         f"! Domains Hidden: {len(domains)} | Search Blocks: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
@@ -48,7 +48,7 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide individual search & video cards for blocked domains
+    # 2. Silently hide individual search & video cards for blocked domains across all engines
     if domains:
         browser_lines.append(
             "! 2. Hide Individual Search & Video Cards for Blocked Domains"
@@ -57,19 +57,19 @@ def main():
             root_name = d.split(".")[0]
             if len(root_name) >= 5:
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
+                    f'{search_engines}##{universal_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
                 )
             else:
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
+                    f'{search_engines}##{universal_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
                 )
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles
+    # 3. Silently hide individual image/video tiles matching blocked searches or thirst terms
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append(
-            "! 3. Search Query Blocks & Individual Image/Video Tile Hiding"
+            "! 3. Individual Image/Video Tile Hiding (Silent, No Strict-Blocking)"
         )
         for term in all_search_blocks:
             parts = term.split()
@@ -77,42 +77,41 @@ def main():
                 spaced_slug = "-".join(parts)
                 under_slug = "_".join(parts)
                 joined = "".join(parts)
-                browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
-                browser_lines.append(f"*{joined}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{universal_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
                 )
             elif len(term) >= 5:
-                browser_lines.append(f"*{term}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{universal_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
         browser_lines.append("")
 
-    # 4. Remove the entire Short Videos shelf
-    browser_lines.append("! 4. Remove Entire Short Videos Shelf")
+    # 4. Remove Google Short Videos shelf
+    browser_lines.append("! 4. Remove Short Videos Shelf")
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. Standalone All-Tab Text Matching (Result Cards + Knowledge Panels & Profiles)
+    # 5. Silently wipe full results area (including Knowledge Panels & Profiles) when searching blocked terms,
+    #    and hide individual cards/sidebars mentioning blocked terms or domains on normal searches
     browser_lines.append(
-        "! 5. Hide All-Tab Result Cards & Knowledge Panels Matching Blocked Domains or Terms"
+        "! 5. Silent Full-Results Wipe on Blocked Searches & Card/Sidebar Text Hiding"
     )
-    all_tab_cards = ":is(div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div.kp-wholepage, div.liYKde, div.osrp-blk, div.XqFnDf, div.I6TXqe, div.kp-blk, div#rhs, li.b_algo, div[data-id])"
+    text_targets = ":is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id])"
+    results_containers = ":is(div#rcnt, div#b_content, div#web_content_wrapper, section#results, main)"
     for d in domains:
         escaped_d = re.escape(d)
         browser_lines.append(
-            f"{search_engines}##{all_tab_cards}:has-text(/{escaped_d}/i)"
+            f"{search_engines}##{text_targets}:has-text(/{escaped_d}/i)"
         )
     for term in all_search_blocks:
         if len(term) >= 5:
             escaped_term = re.escape(term)
             browser_lines.append(
-                f"{search_engines}##{all_tab_cards}:has-text(/{escaped_term}/i)"
+                f"{search_engines}##{text_targets}:has-text(/{escaped_term}/i)"
             )
-            # Match page <title> (e.g. "sophie rain - Google Search") to hide Knowledge Graph sidebar & Profiles box
+            # Silently hide the entire results + sidebar + Profiles area when a blocked search query runs
             browser_lines.append(
-                f"google.com##html:has(title:has-text(/{escaped_term}/i)) :is(#rhs, div.MjjYud:has-text(/^Profiles/), div.kp-wholepage, div.HdbW6, div.eA0Zlc, div.liYKde, div.osrp-blk)"
+                f"{search_engines}##{results_containers}:has-text(/{escaped_term}/i)"
             )
 
     write_file("filters.txt", browser_lines)
