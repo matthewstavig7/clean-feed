@@ -6,46 +6,49 @@
 @@||github.com^$document
 @@||github.com^$elemhide
 
-! 2. Hide Search Links Pointing to Blocked DNS Domains
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="aznude.com" i])
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="chaturbate.com" i])
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="fansly.com" i])
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="loyalfans.com" i])
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="manyvids.com" i])
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="onlyfans.com" i])
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="sheeshfans.com" i])
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="stripchat.com" i])
+! 2. Hide Search Links, Redirects & Video Cards for Blocked Domains
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="aznude.com" i], [data-href*="aznude.com" i], a[aria-label*="aznude" i], img[alt*="aznude" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="chaturbate.com" i], [data-href*="chaturbate.com" i], a[aria-label*="chaturbate" i], img[alt*="chaturbate" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="fansly.com" i], [data-href*="fansly.com" i], a[aria-label*="fansly" i], img[alt*="fansly" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="loyalfans.com" i], [data-href*="loyalfans.com" i], a[aria-label*="loyalfans" i], img[alt*="loyalfans" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="manyvids.com" i], [data-href*="manyvids.com" i], a[aria-label*="manyvids" i], img[alt*="manyvids" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="onlyfans.com" i], [data-href*="onlyfans.com" i], a[aria-label*="onlyfans" i], img[alt*="onlyfans" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="sheeshfans.com" i], [data-href*="sheeshfans.com" i], a[aria-label*="sheeshfans" i], img[alt*="sheeshfans" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="stripchat.com" i], [data-href*="stripchat.com" i], a[aria-label*="stripchat" i], img[alt*="stripchat" i])
+
+! 2b. Hide DMCA Copyright Removal Notices
+google.com##div#ofr, div.card-section:has(a[href*="lumendatabase.org" i]), div.uzjuOe:has(a[href*="lumendatabase.org" i])
 
 ! 3. Search Query Blocks & Native Image/Video Tile Hiding
 *adriana*chechik*$document,xmlhttprequest
 *adrianachechik*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="adriana-chechik" i], a[href*="adriana_chechik" i], a[href*="adrianachechik" i], img[alt*="adriana chechik" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="adriana-chechik" i], a[href*="adriana_chechik" i], a[href*="adrianachechik" i], [data-href*="adriana-chechik" i], [data-href*="adrianachechik" i], img[alt*="adriana chechik" i], a[aria-label*="adriana chechik" i])
 *bikini*haul*$document,xmlhttprequest
 *bikinihaul*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="bikini-haul" i], a[href*="bikini_haul" i], a[href*="bikinihaul" i], img[alt*="bikini haul" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="bikini-haul" i], a[href*="bikini_haul" i], a[href*="bikinihaul" i], [data-href*="bikini-haul" i], [data-href*="bikinihaul" i], img[alt*="bikini haul" i], a[aria-label*="bikini haul" i])
 *boudoir*shoot*$document,xmlhttprequest
 *boudoirshoot*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="boudoir-shoot" i], a[href*="boudoir_shoot" i], a[href*="boudoirshoot" i], img[alt*="boudoir shoot" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="boudoir-shoot" i], a[href*="boudoir_shoot" i], a[href*="boudoirshoot" i], [data-href*="boudoir-shoot" i], [data-href*="boudoirshoot" i], img[alt*="boudoir shoot" i], a[aria-label*="boudoir shoot" i])
 *micro*bikini*$document,xmlhttprequest
 *microbikini*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="micro-bikini" i], a[href*="micro_bikini" i], a[href*="microbikini" i], img[alt*="micro bikini" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="micro-bikini" i], a[href*="micro_bikini" i], a[href*="microbikini" i], [data-href*="micro-bikini" i], [data-href*="microbikini" i], img[alt*="micro bikini" i], a[aria-label*="micro bikini" i])
 *see*through*try*on*$document,xmlhttprequest
 *seethroughtryon*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="see-through-try-on" i], a[href*="see_through_try_on" i], a[href*="seethroughtryon" i], img[alt*="see through try on" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="see-through-try-on" i], a[href*="see_through_try_on" i], a[href*="seethroughtryon" i], [data-href*="see-through-try-on" i], [data-href*="seethroughtryon" i], img[alt*="see through try on" i], a[aria-label*="see through try on" i])
 *softcore*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="softcore" i], img[alt*="softcore" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="softcore" i], [data-href*="softcore" i], img[alt*="softcore" i], a[aria-label*="softcore" i])
 *sophie*rain*$document,xmlhttprequest
 *sophierain*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="sophie-rain" i], a[href*="sophie_rain" i], a[href*="sophierain" i], img[alt*="sophie rain" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="sophie-rain" i], a[href*="sophie_rain" i], a[href*="sophierain" i], [data-href*="sophie-rain" i], [data-href*="sophierain" i], img[alt*="sophie rain" i], a[aria-label*="sophie rain" i])
 *thirst*trap*$document,xmlhttprequest
 *thirsttrap*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="thirst-trap" i], a[href*="thirst_trap" i], a[href*="thirsttrap" i], img[alt*="thirst trap" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="thirst-trap" i], a[href*="thirst_trap" i], a[href*="thirsttrap" i], [data-href*="thirst-trap" i], [data-href*="thirsttrap" i], img[alt*="thirst trap" i], a[aria-label*="thirst trap" i])
 *thirst*traps*$document,xmlhttprequest
 *thirsttraps*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="thirst-traps" i], a[href*="thirst_traps" i], a[href*="thirsttraps" i], img[alt*="thirst traps" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="thirst-traps" i], a[href*="thirst_traps" i], a[href*="thirsttraps" i], [data-href*="thirst-traps" i], [data-href*="thirsttraps" i], img[alt*="thirst traps" i], a[aria-label*="thirst traps" i])
 *wardrobe*malfunction*$document,xmlhttprequest
 *wardrobemalfunction*$document,xmlhttprequest
-google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="wardrobe-malfunction" i], a[href*="wardrobe_malfunction" i], a[href*="wardrobemalfunction" i], img[alt*="wardrobe malfunction" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="wardrobe-malfunction" i], a[href*="wardrobe_malfunction" i], a[href*="wardrobemalfunction" i], [data-href*="wardrobe-malfunction" i], [data-href*="wardrobemalfunction" i], img[alt*="wardrobe malfunction" i], a[aria-label*="wardrobe malfunction" i])
 
 ! 4. Hide Blurred Images Only
 *##img[style*="blur("], video[style*="blur("]
