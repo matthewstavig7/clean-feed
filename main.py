@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.01"
+VERSION = "v1.02"
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -28,7 +28,7 @@ def main():
 
     # --- OUTPUT 1: Pure DNS Blocklist for AdGuard Home ---
     dns_lines = [
-        "! Title: Custom AdGuard Home Domain Blocklist",
+        f"! Title: Custom AdGuard Home Domain Blocklist ({VERSION})",
         f"! Version: {VERSION} (Built: {built_at})",
         "! Expires: 12 hours",
         f"! Total Domains: {len(domains)}",
@@ -45,7 +45,7 @@ def main():
     generic_containers = f":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
-        "! Title: Pure Uniform Generic Search Filter (Part A Only)",
+        f"! Title: Pure Uniform Generic Search Filter ({VERSION})",
         f"! Version: {VERSION} (Built: {built_at})",
         "! Expires: 12 hours",
         f"! Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
