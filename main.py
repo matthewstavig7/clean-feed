@@ -197,27 +197,32 @@ def main():
         elif len(term) >= 5:
             escaped_term = re.escape(term)
             browser_lines.append(f"duckduckgo.com##{ddg_cards}:has-text(/{escaped_term}/i)")
-    browser_lines.append("")
+    browser_lines.append    # B4. Brave Search (Snippet Cards & Image/Video Tiles)
+    browser_lines.append("! B4. Brave Search (Snippet Cards & Image/Video Tiles)")
+    brave_cards = ':is(div.snippet, div.image-tile, [data-testid="image-tile"], div.grid-tile)'
+    for d in domains:
+        root_name = d.split(".")[0]
+        escaped_d = re.escape(d)
+        if len(root_name) >= 5:
+            browser_lines.append(
+                f'brave.com##{brave_cards}:has(a[href*="{d}" i], a[href*="{root_name}" i], img[alt*="{root_name}" i])'
+            )
+        else:
+            browser_lines.append(
+                f'brave.com##{brave_cards}:has(a[href*="{d}" i])'
+            )
+        browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_d}/i)")
 
-    # B4. Brave Search (Snippet Cards & Image/Video Tiles)
-browser_lines.append("! B4. Brave Search (Snippet Cards & Image Tiles)")
-brave_cards = ':is(div.snippet, div.image-tile, [data-testid="image-tile"], div.grid-tile)'
-for d in domains:
-root_name = d.split(".")[0]
-escaped_d = re.escape(d)
-if len(root_name) >= 5:
-browser_lines.append(f'brave.com##{brave_cards}:has(a[href*="{d}" i], a[href*="{root_name}" i], img[alt*="{root_name}" i])')
-else:
-browser_lines.append(f'brave.com##{brave_cards}:has(a[href*="{d}" i])')
-browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_d}/i)")
-for term in all_search_blocks:
-parts = term.split()
-if len(parts) > 1:
-escaped_term = re.escape(term)
-browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
-elif len(term) >= 5:
-escaped_term = re.escape(term)
-browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
-write_file("filters.txt", browser_lines)
-if name == "main":
-main()
+    for term in all_search_blocks:
+        parts = term.split()
+        if len(parts) > 1:
+            escaped_term = re.escape(term)
+            browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
+        elif len(term) >= 5:
+            escaped_term = re.escape(term)
+            browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
+
+    write_file("filters.txt", browser_lines)
+
+if __name__ == "__main__":
+    main()
