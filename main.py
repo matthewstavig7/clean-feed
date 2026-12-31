@@ -147,9 +147,9 @@ def main():
             browser_lines.append(f'{google_chips}:has(a[href*="{term}" i])')
     browser_lines.append("")
 
-    # B2. Bing (Image JSON [m*=], Video Collections, Shorts & Suggestion Pills)
-    browser_lines.append("! B2. Bing (Images, Video Collections, Shorts & Suggestion Pills)")
-    bing_cards = ":is(div.iuscp, div.dg_u, div.mc_vtvc, div.mc_fgvc_u, div.mc_vtvc_con_rc, div.vr_item, div.vs_item, div.b_rich)"
+    # B2. Bing (Images, Videos, Shorts & Suggestion Pills)
+    browser_lines.append("! B2. Bing (Images, Videos, Shorts & Suggestion Pills)")
+    bing_cards = ":is(div.iuscp, div.dg_u, div.dg_v, div.mc_vtvc, div.mc_fgvc_u, div.mc_vtvc_con_rc, div.vr_item, div.vs_item, div.vs_cont, div.sv_item, div.b_rich, div.b_vPanel, div.b_vid)"
     bing_chips = "bing.com##:is(div.b_rs, ul.b_vList, ul.b_hList, div.dg_b, div.irhc, div.b_car, div.vr_rc)"
     for d in domains:
         root_name = d.split(".")[0]
@@ -177,9 +177,9 @@ def main():
             browser_lines.append(f'{bing_chips}:has(a[href*="{term}" i])')
     browser_lines.append("")
 
-    # B3. DuckDuckGo (Video & Image Tiles: div.tile--vid, div.tile--img)
+    # B3. DuckDuckGo (Video & Image Tiles)
     browser_lines.append("! B3. DuckDuckGo (Video & Image Tiles)")
-    ddg_cards = ":is(div.tile--vid, div.tile--img, div.module--about)"
+    ddg_cards = ':is(div.tile--vid, div.tile--img, div.tile--img__sub, div.is-media, div[data-testid="zci-images"] div, div.module--about)'
     for d in domains:
         root_name = d.split(".")[0]
         escaped_d = re.escape(d)
@@ -199,32 +199,25 @@ def main():
             browser_lines.append(f"duckduckgo.com##{ddg_cards}:has-text(/{escaped_term}/i)")
     browser_lines.append("")
 
-       # B4. Brave Search (Snippet Cards & Image/Video Tiles: div.snippet)
-    browser_lines.append("! B4. Brave Search (Snippet Cards & Thirst-Trap Image Tiles)")
-    brave_cards = "div.snippet"
-    for d in domains:
-        root_name = d.split(".")[0]
-        escaped_d = re.escape(d)
-        if len(root_name) >= 5:
-            browser_lines.append(
-                f'brave.com##{brave_cards}:has(a[href*="{d}" i], a[href*="{root_name}" i], img[alt*="{root_name}" i])'
-            )
-        else:
-            browser_lines.append(
-                f'brave.com##{brave_cards}:has(a[href*="{d}" i])'
-            )
-        browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_d}/i)")
-
-    for term in all_search_blocks:
-        parts = term.split()
-        if len(parts) > 1:
-            escaped_term = re.escape(term)
-            browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
-        elif len(term) >= 5:
-            escaped_term = re.escape(term)
-            browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
-
-    write_file("filters.txt", browser_lines)
-
-if __name__ == "__main__":
-    main()
+    # B4. Brave Search (Snippet Cards & Image/Video Tiles)
+browser_lines.append("! B4. Brave Search (Snippet Cards & Image Tiles)")
+brave_cards = ':is(div.snippet, div.image-tile, [data-testid="image-tile"], div.grid-tile)'
+for d in domains:
+root_name = d.split(".")[0]
+escaped_d = re.escape(d)
+if len(root_name) >= 5:
+browser_lines.append(f'brave.com##{brave_cards}:has(a[href*="{d}" i], a[href*="{root_name}" i], img[alt*="{root_name}" i])')
+else:
+browser_lines.append(f'brave.com##{brave_cards}:has(a[href*="{d}" i])')
+browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_d}/i)")
+for term in all_search_blocks:
+parts = term.split()
+if len(parts) > 1:
+escaped_term = re.escape(term)
+browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
+elif len(term) >= 5:
+escaped_term = re.escape(term)
+browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
+write_file("filters.txt", browser_lines)
+if name == "main":
+main()
