@@ -35,8 +35,8 @@ def main():
 
     # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    # Safe result-only containers: excludes li, :upward(), and [data-testid] so search bars & autocomplete never break
-    generic_containers = ":is(article, figure, aside, div[data-id], div[data-ri], div[data-hveid])"
+    # Removed div[data-id] because Brave & DuckDuckGo wrap their live search boxes in div[data-id]
+    generic_containers = ":is(article, figure, aside, div[data-ri], div[data-hveid])"
 
     browser_lines = [
         "! Title: Pure Generic Universal Search Filter (Part A Only)",
