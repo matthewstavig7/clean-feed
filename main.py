@@ -31,9 +31,9 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Zero-Lag Browser Companion Filter (With .JGD2rd Short-Video Card Filtering) ---
+    # --- OUTPUT 2: Zero-Lag Browser Companion Filter (With .VaiWld / .t6uYac Video Tiles) ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div:has(> a > .JGD2rd), .JGD2rd, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
+    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, .VaiWld, .t6uYac, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -62,7 +62,7 @@ def main():
                 )
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles (including video titles)
+    # 3. Block search URLs AND hide matching individual image/video tiles
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append("! 3. Search Query Blocks & Individual Image/Video Tile Hiding")
