@@ -2,8 +2,8 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04f"
-CHUNK_SIZE = 30  # Keeps individual CSS/regex rules compact and fast in uBlock & Brave
+VERSION = "v1.04g"
+CHUNK_SIZE = 30
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -30,7 +30,6 @@ def main():
     exceptions = sorted({"github.com"} | load_lines("exceptions.txt"))
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    # Deduplicate single-word search terms already covered by a 5+ char domain root
     domain_roots = {d.split(".")[0] for d in domains if len(d.split(".")[0]) >= 5}
     all_search_blocks = sorted(
         term for term in (set(searches) | set(thirst))
@@ -50,9 +49,9 @@ def main():
 
     # --- OUTPUT 2: Optimized Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    not_search_bar = ':not(header *, nav *, [role="navigation"] *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, #hdtb *, #top_nav *, #b_header *, #hd *, #horizontal-bar *, #sbq-wrap *, .sbx *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *)'
-    not_search_wrapper = ':not([role="navigation"], [role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [id*="searchbox"], [id*="searchform"], #hdtb, #top_nav, #b_header, #hd, #ysch, #horizontal-bar, #doc, #bd, #results, #main, #web, #left, #right, .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
-    generic_containers = f":is(article, li, figure, aside, div[role='button'], div[data-id], div[data-ri], :is(#search, #rcnt) div[data-hveid], div[data-testid]){not_search_wrapper}{not_search_bar}"
+    not_search_bar = ':not(header *, nav *, [role="navigation"] *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, #hdtb *, #top_nav *, #b_header *, #hd *, #horizontal-bar *, #sbq-wrap *, .sbx *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *, #fprs *, .spell_orig *, #ofr *, [data-testid="did-you-mean"] *)'
+    not_search_wrapper = ':not([role="navigation"], [role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [data-testid="mainline"], [id*="searchbox"], [id*="searchform"], #hdtb, #top_nav, #b_header, #hd, #ysch, #horizontal-bar, #doc, #bd, #results, #main, #web, #left, #right, #links_wrapper, #links, .mainline, .results, .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
+    generic_containers = f":is(article, li, figure, aside, div[role='button'], div[data-id], div[data-ri], :is(#search, #rcnt) div[data-hveid], div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
         f"! Title: Pure Generic Universal Search Filter ({VERSION})",
@@ -67,7 +66,6 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # Collect attribute selectors and text regex patterns across A2 & A3
     attr_selectors = []
     text_patterns = []
 
@@ -136,11 +134,9 @@ def main():
                 f'img[data-src*="{term}" i]',
             ])
 
-    # Deduplicate while preserving deterministic order
     attr_selectors = list(dict.fromkeys(attr_selectors))
     text_patterns = list(dict.fromkeys(text_patterns))
 
-    # Emit batched Native CSS :has() + :upward(3) rules
     if attr_selectors:
         browser_lines.append("! A2. Batched Native CSS Pre-Paint & :upward(3) Rules")
         for group in chunked(attr_selectors, CHUNK_SIZE):
@@ -149,7 +145,6 @@ def main():
             browser_lines.append(f"{search_engines}##:is({inner}){not_search_bar}:upward(3)")
         browser_lines.append("")
 
-    # Emit batched :has-text() regex rules (10x faster in uBlock/Brave JS engine)
     if text_patterns:
         browser_lines.append("! A3. Batched Case-Insensitive Text Matching")
         for group in chunked(text_patterns, CHUNK_SIZE):
