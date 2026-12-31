@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04"
+VERSION = "v1.04a"
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -70,7 +70,7 @@ def main():
                 attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], a[title*="{d}" i], img[src*="{d}" i]){not_search_bar}'
             browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
             browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
+            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/\\b{escaped_d}\\b/i)")
         browser_lines.append("")
 
     # A3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
@@ -81,18 +81,20 @@ def main():
             if len(parts) > 1:
                 spaced_slug = "-".join(parts)
                 under_slug = "_".join(parts)
+                plus_slug = "+".join(parts)
+                pct_slug = "%20".join(parts)
                 joined = "".join(parts)
                 escaped_term = re.escape(term)
-                attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{spaced_slug}" i], img[src*="{joined}" i]){not_search_bar}'
+                attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{plus_slug}" i], a[href*="{pct_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{spaced_slug}" i], img[src*="{plus_slug}" i], img[src*="{pct_slug}" i], img[src*="{joined}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
                 browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/\\b{escaped_term}\\b/i)")
             elif len(term) >= 5:
                 escaped_term = re.escape(term)
                 attr_match = f':is(a[href*="{term}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
                 browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/\\b{escaped_term}\\b/i)")
 
     write_file("filters.txt", browser_lines)
 
