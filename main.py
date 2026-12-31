@@ -55,7 +55,7 @@ def main():
         browser_lines.append("")
 
     # 3. Block specific search queries & URLs (Native Network Rules - 0ms)
-    all_search_blocks = sorted(searches | thirst)
+    all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append("! 3. Search Query & URL Path Blocks")
         for term in all_search_blocks:
