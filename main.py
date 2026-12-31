@@ -33,7 +33,7 @@ def main():
 
     # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div:has(> .VaiWld), .VaiWld, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
+    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -56,9 +56,6 @@ def main():
                 browser_lines.append(
                     f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
                 )
-                browser_lines.append(
-                    f'google.com##:is(div:has(> .VaiWld), .VaiWld):has-text(/\\b{root_name}\\b/i)'
-                )
             else:
                 browser_lines.append(
                     f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
@@ -78,13 +75,18 @@ def main():
                 browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
                 browser_lines.append(f"*{joined}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], a[aria-label*="{term}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
                 )
             elif len(term) >= 5:
                 browser_lines.append(f"*{term}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], a[aria-label*="{term}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
+        browser_lines.append("")
+
+    # 4. Remove the entire Short Videos shelf (thumbnails, text & header)
+    browser_lines.append("! 4. Remove Entire Short Videos Shelf")
+    browser_lines.append('google.com##div.MjjYud:has(.VaiWld)')
 
     write_file("filters.txt", browser_lines)
 
