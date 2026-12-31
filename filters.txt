@@ -6,8 +6,8 @@
 @@||github.com^$document
 @@||github.com^$elemhide
 
-! 2. Remove Matching Cards on Search & Social Feeds
-google.com,bing.com,duckduckgo.com#?#div.g, div.MjjYud, li.b_algo:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
+! 2. Remove Individual Cards on Search & Social Feeds
+google.com,bing.com,duckduckgo.com#?#div.g, div.tF2Cxc, div.N54PNb, li.b_algo:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
 reddit.com,x.com#?#article, shreddit-post:has-text(/\b(adult\ entertainer|adult\ film\ actor|adult\ film\ actress|cam\ model|camgirl|erotica|hardcore\ porn|leaked\ photos|leaked\ video|nsfw|nudes|porn\ star|pornstar|sex\ tape|webcam\ model|xxx)\b/i)
 
 ! 3. Blank Matching Webpages
