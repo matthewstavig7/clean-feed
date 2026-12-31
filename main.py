@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04d"
+VERSION = "v1.04e"
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -57,24 +57,26 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # A2. Generic Semantic Container Hiding (Blocked Domains)
+    # A2. Generic Semantic Container Hiding (Native CSS :has first for zero-flash pre-paint, plus :upward & :has-text fallback)
     if domains:
-        browser_lines.append("! A2. Generic Domain Hiding (Containers + Attributes + :upward)")
+        browser_lines.append("! A2. Generic Domain Hiding (Native CSS Pre-Paint + Procedural Fallback)")
         for d in domains:
             root_name = d.split(".")[0]
             escaped_d = re.escape(d)
             if len(root_name) >= 5:
-                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], a[title*="{root_name}" i], a[aria-label*="{root_name}" i], [aria-label*="{root_name}" i], img[alt*="{root_name}" i], img[src*="{root_name}" i], img[data-src*="{root_name}" i]){not_search_bar}'
+                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], [data-url*="{d}" i], a[title*="{root_name}" i], [aria-label*="{root_name}" i], img[alt*="{root_name}" i], img[src*="{root_name}" i], img[data-src*="{root_name}" i]){not_search_bar}'
             else:
-                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], a[title*="{d}" i], img[src*="{d}" i]){not_search_bar}'
+                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], [data-url*="{d}" i], a[title*="{d}" i], img[src*="{d}" i], img[data-src*="{d}" i]){not_search_bar}'
+            # Native CSS :has() runs at document-start (prevents split-second flash)
             browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
+            # Procedural fallbacks for non-semantic wrappers or plain-text domain mentions
             browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
             browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
         browser_lines.append("")
 
     # A3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
     if all_search_blocks:
-        browser_lines.append("! A3. Generic Search & Thirst Hiding (Containers + Attributes + :upward)")
+        browser_lines.append("! A3. Generic Search & Thirst Hiding (Native CSS Pre-Paint + Procedural Fallback)")
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
@@ -84,14 +86,14 @@ def main():
                 pct_slug = "%20".join(parts)
                 joined = "".join(parts)
                 escaped_term = re.escape(term)
-                attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{plus_slug}" i], a[href*="{pct_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], [aria-label*="{term}" i], [aria-label*="{joined}" i], img[alt*="{term}" i], img[alt*="{joined}" i], img[src*="{spaced_slug}" i], img[src*="{plus_slug}" i], img[src*="{pct_slug}" i], img[src*="{joined}" i]){not_search_bar}'
+                attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{plus_slug}" i], a[href*="{pct_slug}" i], a[href*="{joined}" i], [data-url*="{spaced_slug}" i], [data-url*="{joined}" i], a[title*="{term}" i], [aria-label*="{term}" i], [aria-label*="{joined}" i], img[alt*="{term}" i], img[alt*="{joined}" i], img[src*="{spaced_slug}" i], img[src*="{plus_slug}" i], img[src*="{pct_slug}" i], img[src*="{joined}" i], img[data-src*="{spaced_slug}" i], img[data-src*="{joined}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
                 browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
                 browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
                 browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{re.escape(joined)}/i)")
             elif len(term) >= 5:
                 escaped_term = re.escape(term)
-                attr_match = f':is(a[href*="{term}" i], a[title*="{term}" i], [aria-label*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i]){not_search_bar}'
+                attr_match = f':is(a[href*="{term}" i], [data-url*="{term}" i], a[title*="{term}" i], [aria-label*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i], img[data-src*="{term}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
                 browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
                 browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/\\b{escaped_term}\\b/i)")
