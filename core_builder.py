@@ -16,12 +16,15 @@ def build_core_filters(terms, exceptions):
 
     if terms:
         escaped_terms = "|".join(re.escape(t) for t in terms)
-        lines.append("! 2. Remove Individual Cards on Search & Social Feeds")
+        lines.append("! 2. Remove Individual Search Cards & Social Posts (Safe Inner Selectors)")
         lines.append(
-            f"{search_engines}#?#div.g, div.tF2Cxc, div.N54PNb, li.b_algo:has-text(/\\b({escaped_terms})\\b/i)"
+            f"{search_engines}#?#div.tF2Cxc, li.b_algo:has-text(/\\b({escaped_terms})\\b/i)"
         )
         lines.append(
             f"{social_feeds}#?#article, shreddit-post:has-text(/\\b({escaped_terms})\\b/i)"
+        )
+        lines.append(
+            f"{search_engines}#?#div.card-section, div#ofr:has-text(/Digital Millennium Copyright Act|LumenDatabase\\.org/i)"
         )
         lines.append("")
         lines.append("! 3. Blank Matching Webpages")
