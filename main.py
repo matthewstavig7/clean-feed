@@ -33,10 +33,11 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
+    # --- OUTPUT 2: Pure Generic Universal Search Filter (Search Bar Protected) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    not_search_bar = ':not(header *, nav *, form *, [role="search"] *)'
-    generic_containers = f":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]){not_search_bar}"
+    not_search_bar = ':not(header *, nav *, form *, [role="search"] *, .acp-wrap *, .acp *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *)'
+    not_search_wrapper = ':not([data-testid*="search"], [id*="searchbox"], [id*="searchform"], .acp-wrap)'
+    generic_containers = f":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
         "! Title: Pure Generic Universal Search Filter (Part A Only)",
