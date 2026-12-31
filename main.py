@@ -31,9 +31,9 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Zero-Lag Browser Companion Filter (With .VaiWld / .t6uYac Video Tiles) ---
+    # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, .VaiWld, .t6uYac, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
+    link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div:has(> .VaiWld), .VaiWld, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -55,6 +55,9 @@ def main():
             if len(root_name) >= 5:
                 browser_lines.append(
                     f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
+                )
+                browser_lines.append(
+                    f'google.com##:is(div:has(> .VaiWld), .VaiWld):has-text(/\\b{root_name}\\b/i)'
                 )
             else:
                 browser_lines.append(
