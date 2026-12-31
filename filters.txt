@@ -1,17 +1,19 @@
 ! Title: Zero-Lag AdGuard Home Companion Filter
 ! Expires: 12 hours
-! Domains Hidden: 6 | Search Blocks: 2 | Thirst Terms: 8
+! Domains Hidden: 8 | Search Blocks: 2 | Thirst Terms: 8
 
 ! 1. Website Exceptions
 @@||github.com^$document
 @@||github.com^$elemhide
 
 ! 2. Hide Search Links Pointing to Blocked DNS Domains
+google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="aznude.com" i])
 google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="chaturbate.com" i])
 google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="fansly.com" i])
 google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="loyalfans.com" i])
 google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="manyvids.com" i])
 google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="onlyfans.com" i])
+google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="sheeshfans.com" i])
 google.com,bing.com,duckduckgo.com##div.tF2Cxc, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="stripchat.com" i])
 
 ! 3. Search Query Blocks & Native Image/Video Tile Hiding

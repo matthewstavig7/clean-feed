@@ -1,10 +1,12 @@
 ! Title: Custom AdGuard Home Domain Blocklist
 ! Expires: 12 hours
-! Total Domains: 6
+! Total Domains: 8
 
+||aznude.com^
 ||chaturbate.com^
 ||fansly.com^
 ||loyalfans.com^
 ||manyvids.com^
 ||onlyfans.com^
+||sheeshfans.com^
 ||stripchat.com^
