@@ -1,0 +1,37 @@
+! Title: AdGuard Home Companion Browser Filter
+! Expires: 12 hours
+! Domains Hidden: 6 | Search Blocks: 2 | Thirst Terms: 8
+
+! 1. Website Exceptions
+@@||github.com^$document
+@@||github.com^$elemhide
+
+! 2. Hide Search Links & Sublinks Pointing to Blocked DNS Domains
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="chaturbate.com" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="fansly.com" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="loyalfans.com" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="manyvids.com" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="onlyfans.com" i])
+google.com,bing.com,duckduckgo.com##div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has(a[href*="stripchat.com" i])
+
+! 3. Search Query & URL Path Blocks
+*adriana*chechik*$document
+*adrianachechik*$document
+*sophie*rain*$document
+*sophierain*$document
+
+! 4. Thirst-Trap & Softcore Bait Removal
+google.com,bing.com,duckduckgo.com#?#div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]:has-text(/\b(bikini\ haul|boudoir\ shoot|micro\ bikini|see\ through\ try\ on|softcore|thirst\ trap|thirst\ traps|wardrobe\ malfunction)\b/i)
+reddit.com,x.com#?#article, shreddit-post:has-text(/\b(bikini\ haul|boudoir\ shoot|micro\ bikini|see\ through\ try\ on|softcore|thirst\ trap|thirst\ traps|wardrobe\ malfunction)\b/i)
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="bikini haul" i]), div[data-id]:has(img[alt*="bikini haul" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="boudoir shoot" i]), div[data-id]:has(img[alt*="boudoir shoot" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="micro bikini" i]), div[data-id]:has(img[alt*="micro bikini" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="see through try on" i]), div[data-id]:has(img[alt*="see through try on" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="softcore" i]), div[data-id]:has(img[alt*="softcore" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="thirst trap" i]), div[data-id]:has(img[alt*="thirst trap" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="thirst traps" i]), div[data-id]:has(img[alt*="thirst traps" i])
+google.com,bing.com,duckduckgo.com##div[data-ri]:has(img[alt*="wardrobe malfunction" i]), div[data-id]:has(img[alt*="wardrobe malfunction" i])
+
+! 5. Complete Removal for Layer 3 Visual AI Flags
+*##img[style*="blur("], video[style*="blur("], [class*="haramblur" i], [class*="halal" i]
+google.com,bing.com,duckduckgo.com,reddit.com,x.com##div.MjjYud > div:has([style*="blur("], [class*="halal" i]), div[data-ri]:has([style*="blur("], [class*="halal" i]), div[data-id]:has([style*="blur("], [class*="halal" i]), article:has([style*="blur("], [class*="halal" i]), shreddit-post:has([style*="blur("], [class*="halal" i])
