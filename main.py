@@ -33,37 +33,29 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Pure Generic Universal Benchmark (Part A Solo) ---
+    # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
     generic_containers = ":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid])"
 
     browser_lines = [
-        "! Title: Pure Generic Universal Benchmark (Part A Solo)",
+        "! Title: Pure Generic Universal Search Filter (Part A Only)",
         "! Expires: 12 hours",
         f"! Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
-        "! A1. Website Exceptions",
+        "! A1. Website & Search Autocomplete Exceptions (Prevents Search Bar Glitches)",
+        "@@||https://duckduckgo.com^",
+        "@@||https://google.com^",
+        "@@||https://bing.com",
+        "@@||https://brave.com",
     ]
     for d in exceptions:
         browser_lines.append(f"@@||{d}^$document")
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # A2. Universal Search Query URL Blocks
-    if all_search_blocks:
-        browser_lines.append("! A2. Universal Search Query URL Blocks")
-        for term in all_search_blocks:
-            parts = term.split()
-            if len(parts) > 1:
-                for q in sorted({"+".join(parts), "%20".join(parts), "-".join(parts), "".join(parts)}):
-                    browser_lines.append(f"*{q}*$document,subdocument,xmlhttprequest,other")
-            elif len(term) >= 5:
-                browser_lines.append(f"*{term}*$document,subdocument,xmlhttprequest,other")
-        browser_lines.append("")
-
-    # A3. Generic Semantic Containers + Deep Attributes + :upward(3) Tile Climbing (Domains)
+    # A2. Generic Semantic Container Hiding (Blocked Domains)
     if domains:
-        browser_lines.append("! A3. Generic Domain Hiding (Containers + Attributes + :upward)")
+        browser_lines.append("! A2. Generic Domain Hiding (Containers + Attributes + :upward)")
         for d in domains:
             root_name = d.split(".")[0]
             escaped_d = re.escape(d)
@@ -76,9 +68,9 @@ def main():
             browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
         browser_lines.append("")
 
-    # A4. Generic Semantic Containers + Deep Attributes + :upward(3) Tile Climbing (Searches & Thirst)
+    # A3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
     if all_search_blocks:
-        browser_lines.append("! A4. Generic Search & Thirst Hiding (Containers + Attributes + :upward)")
+        browser_lines.append("! A3. Generic Search & Thirst Hiding (Containers + Attributes + :upward)")
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
