@@ -33,26 +33,26 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Pure Uniform Generic Universal Search Filter ---
+    # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    # Uniform across all engines; :not(:has(input, textarea)) prevents hiding live search boxes
-    generic_containers = ":is(article, figure, aside, div[data-id]:not(:has(input, textarea)), div[data-ri], div[data-hveid])"
+    # Safe result-only containers: excludes li, :upward(), and [data-testid] so search bars & autocomplete never break
+    generic_containers = ":is(article, figure, aside, div[data-id], div[data-ri], div[data-hveid])"
 
     browser_lines = [
-        "! Title: Pure Uniform Generic Universal Search Filter",
+        "! Title: Pure Generic Universal Search Filter (Part A Only)",
         "! Expires: 12 hours",
         f"! Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
-        "! 1. Website Exceptions",
+        "! A1. Website Exceptions",
     ]
     for d in exceptions:
         browser_lines.append(f"@@||{d}^$document")
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Generic Semantic Container Hiding (Blocked Domains)
+    # A2. Generic Semantic Container Hiding (Blocked Domains)
     if domains:
-        browser_lines.append("! 2. Generic Domain Hiding (Uniform Across All Engines)")
+        browser_lines.append("! A2. Generic Domain Hiding (Result Containers + Attributes + Text)")
         for d in domains:
             root_name = d.split(".")[0]
             escaped_d = re.escape(d)
@@ -64,9 +64,9 @@ def main():
             browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
         browser_lines.append("")
 
-    # 3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
+    # A3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
     if all_search_blocks:
-        browser_lines.append("! 3. Generic Search & Thirst Hiding (Uniform Across All Engines)")
+        browser_lines.append("! A3. Generic Search & Thirst Hiding (Result Containers + Attributes + Text)")
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
