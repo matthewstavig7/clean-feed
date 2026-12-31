@@ -82,6 +82,11 @@ def main():
                 browser_lines.append(
                     f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
+        browser_lines.append("")
+
+    # 4. Hide Google's "Short videos" shelf completely
+    browser_lines.append("! 4. Hide Short Videos Shelf")
+    browser_lines.append('google.com##div.MjjYud:has(span:has-text(/^Short videos$/i)), g-section-with-header:has(span:has-text(/^Short videos$/i))')
 
     write_file("filters.txt", browser_lines)
 
