@@ -20,6 +20,7 @@ def main():
     searches = sorted(load_lines("searches.txt"))
     thirst = sorted(load_lines("thirst_terms.txt"))
     exceptions = sorted({"github.com"} | load_lines("exceptions.txt"))
+    all_search_blocks = sorted(set(searches) | set(thirst))
 
     # --- OUTPUT 1: Pure DNS Blocklist for AdGuard Home ---
     dns_lines = [
@@ -32,17 +33,14 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
-    google_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager)"
-    bing_cards = ":is(li.b_algo, li.b_ans, div.iuscp, div.dg_u, div.mc_vtvc, div.mc_fgvc_u, div.mc_vtvc_con_rc, div.vr_item)"
-    ddg_cards = ':is(article[data-testid="result"], li[data-layout="organic"], div.tile--img, div.tile--vid, div[data-ri], div[data-id])'
-    all_cards = f":is({google_cards}, {bing_cards}, {ddg_cards})"
-    search_engines = "google.com,bing.com,duckduckgo.com"
+    # --- OUTPUT 2: Pure Generic Universal Search Filter ---
+    search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
+    generic_containers = ":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid])"
 
     browser_lines = [
-        "! Title: Zero-Lag AdGuard Home Companion Filter",
+        "! Title: Pure Generic Universal Search Filter",
         "! Expires: 12 hours",
-        f"! Domains Hidden: {len(domains)} | Search Blocks: {len(searches)} | Thirst Terms: {len(thirst)}",
+        f"! Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
         "! 1. Website Exceptions",
     ]
@@ -51,87 +49,55 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide individual search, image & video cards for blocked domains (Google + Bing + DDG)
+    # 2. Universal Search Query URL Blocks (catches ?q=, ?p=, ?query= across all engines)
+    if all_search_blocks:
+        browser_lines.append("! 2. Universal Search Query URL Blocks")
+        for term in all_search_blocks:
+            parts = term.split()
+            if len(parts) > 1:
+                for q in sorted({"+".join(parts), "%20".join(parts), "-".join(parts), "".join(parts)}):
+                    browser_lines.append(f"*{q}*$document,subdocument,xmlhttprequest,other")
+            elif len(term) >= 5:
+                browser_lines.append(f"*{term}*$document,subdocument,xmlhttprequest,other")
+        browser_lines.append("")
+
+    # 3. Generic Semantic Container Hiding (Blocked Domains)
     if domains:
-        browser_lines.append(
-            "! 2. Hide Individual Search, Image & Video Cards for Blocked Domains"
-        )
+        browser_lines.append("! 3. Generic Container Hiding for Blocked Domains")
         for d in domains:
             root_name = d.split(".")[0]
+            escaped_d = re.escape(d)
             if len(root_name) >= 5:
                 browser_lines.append(
-                    f'{search_engines}##{all_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], [m*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
+                    f'{search_engines}##{generic_containers}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
                 )
             else:
                 browser_lines.append(
-                    f'{search_engines}##{all_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], [m*="{d}" i])'
+                    f'{search_engines}##{generic_containers}:has(a[href*="{d}" i], [data-href*="{d}" i])'
                 )
+            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles
-    all_search_blocks = sorted(set(searches) | set(thirst))
+    # 4. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
     if all_search_blocks:
-        browser_lines.append(
-            "! 3. Search Query Blocks & Individual Image/Video Tile Hiding"
-        )
+        browser_lines.append("! 4. Generic Container Hiding for Blocked Searches & Thirst Terms")
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
                 spaced_slug = "-".join(parts)
                 under_slug = "_".join(parts)
-                plus_slug = "+".join(parts)
-                pct_slug = "%20".join(parts)
                 joined = "".join(parts)
-                browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
-                browser_lines.append(f"*{plus_slug}*$document,xmlhttprequest")
-                browser_lines.append(f"*{pct_slug}*$document,xmlhttprequest")
-                browser_lines.append(f"*{joined}*$document,xmlhttprequest")
+                escaped_term = re.escape(term)
                 browser_lines.append(
-                    f'{search_engines}##{all_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{generic_containers}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
                 )
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
             elif len(term) >= 5:
-                browser_lines.append(f"*{term}*$document,xmlhttprequest")
+                escaped_term = re.escape(term)
                 browser_lines.append(
-                    f'{search_engines}##{all_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
+                    f'{search_engines}##{generic_containers}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
-        browser_lines.append("")
-
-    # 4. Remove Google Short Videos shelf
-    browser_lines.append("! 4. Remove Entire Short Videos Shelf")
-    browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
-    browser_lines.append("")
-
-    # 5. All-Tab & Video Text Matching on Result Cards & Knowledge/Profile Sidebars (Google + Bing + DDG)
-    browser_lines.append("! 5. Hide All-Tab Cards, Video Cards & Knowledge Sidebars Matching Blocked Domains or Terms")
-    text_cards = ':is(div.tF2Cxc, div.N54PNb, div#rhs, li.b_algo, li.b_ans, ol#b_context, div.b_entityTP, div.mc_vtvc, div.mc_fgvc_u, div.vr_item, article[data-testid="result"], section[data-testid="about"], div.module--about)'
-    for d in domains:
-        escaped_d = re.escape(d)
-        browser_lines.append(
-            f"{search_engines}##{text_cards}:has-text(/{escaped_d}/i)"
-        )
-    for term in all_search_blocks:
-        if len(term) >= 5:
-            escaped_term = re.escape(term)
-            browser_lines.append(
-                f"{search_engines}##{text_cards}:has-text(/{escaped_term}/i)"
-            )
-    browser_lines.append("")
-
-    # 6. Hide Related-Search Suggestion Chips (Google + Bing + DDG)
-    browser_lines.append("! 6. Hide Suggestion Chips for Blocked Domains & Terms")
-    chip_bars = f'{search_engines}##:is(div.IUOThf, div.CJ85cc, g-scrolling-carousel, div.b_rs, ul.b_vList, ul.b_hList, div.dg_b, div.irhc, div.b_car, div.vr_rc, div.related-searches)'
-    for d in domains:
-        root_name = d.split(".")[0]
-        if len(root_name) >= 5:
-            browser_lines.append(f'{chip_bars}:has(a[href*="{root_name}" i])')
-    for term in all_search_blocks:
-        parts = term.split()
-        if len(parts) > 1:
-            browser_lines.append(
-                f'{chip_bars}:has(a[href*="{"+".join(parts)}" i], a[href*="{"%20".join(parts)}" i])'
-            )
-        elif len(term) >= 5:
-            browser_lines.append(f'{chip_bars}:has(a[href*="{term}" i])')
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
 
     write_file("filters.txt", browser_lines)
 
