@@ -1,0 +1,3 @@
+! Title: Custom AdGuard Home Domain Blocklist
+! Expires: 12 hours
+! Total Domains: 0
