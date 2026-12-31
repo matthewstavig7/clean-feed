@@ -94,11 +94,11 @@ def main():
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. Standalone All-Tab Text Matching (Result Cards + Profile Overviews / Social Panels)
+    # 5. Standalone All-Tab Text Matching (Result Cards + Entity / AI Overview & Social Profiles)
     browser_lines.append(
         "! 5. Hide All-Tab Result Cards & Profile Overviews Matching Blocked Domains or Terms"
     )
-    all_tab_cards = ":is(div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div.kp-wholepage, div.liYKde, div.osrp-blk, li.b_algo, div[data-id])"
+    all_tab_cards = ":is(div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div.kp-wholepage, div.liYKde, div.osrp-blk, div.XqFnDf, div.I6TXqe, div.kp-blk, div#rhs, li.b_algo, div[data-id])"
     for d in domains:
         escaped_d = re.escape(d)
         browser_lines.append(
