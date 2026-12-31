@@ -31,9 +31,8 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Fixed :is(...):has(...) Zero-Lag Browser Filter ---
+    # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    # :is(...) attaches :has(...) to EVERY selector in the list
     link_cards = ":is(div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
@@ -48,7 +47,7 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide ONLY individual search & video cards matching a blocked domain
+    # 2. Hide individual search & video cards for blocked domains
     if domains:
         browser_lines.append("! 2. Hide Individual Search & Video Cards for Blocked Domains")
         for d in domains:
@@ -83,6 +82,11 @@ def main():
                 browser_lines.append(
                     f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
+        browser_lines.append("")
+
+    # 4. Hide Google "Short videos" carousels & Short Videos tab (Reels / TikTok / Shorts)
+    browser_lines.append("! 4. Hide Short Videos in Google Search")
+    browser_lines.append('google.com##div.MjjYud:has(span:has-text(/^Short videos$/i)), g-section-with-header:has(span:has-text(/^Short videos$/i)), div[role="listitem"]:has(a[href*="udm=39"])')
 
     write_file("filters.txt", browser_lines)
 
