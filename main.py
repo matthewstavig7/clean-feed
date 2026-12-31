@@ -32,12 +32,12 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Silent Universal Zero-Lag Companion Filter ---
-    search_engines = "google.com,bing.com,duckduckgo.com,https://brave.com,yahoo.com,startpage.com"
+    # --- OUTPUT 2: Universal Zero-Lag Companion Filter ---
+    search_engines = "google.com,bing.com,duckduckgo.com,https://brave.com,https://yahoo.com,startpage.com"
     universal_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, article, aside, div[data-ri], div[data-id])"
 
     browser_lines = [
-        "! Title: Silent Universal Companion Filter",
+        "! Title: Universal Zero-Lag Companion Filter",
         "! Expires: 12 hours",
         f"! Domains Hidden: {len(domains)} | Search Blocks: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
@@ -65,22 +65,31 @@ def main():
                 )
         browser_lines.append("")
 
-    # 3. Silently hide individual image/video tiles matching blocked searches or thirst terms
+    # 3. Strict-block search URLs & silently hide matching individual image/video tiles
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append(
-            "! 3. Individual Image/Video Tile Hiding (Silent, No Strict-Blocking)"
+            "! 3. Strict Search Query Blocks & Individual Tile Hiding"
         )
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
                 spaced_slug = "-".join(parts)
                 under_slug = "_".join(parts)
+                plus_slug = "+".join(parts)
+                pct_slug = "%20".join(parts)
                 joined = "".join(parts)
+                for q in sorted({plus_slug, pct_slug, spaced_slug, joined}):
+                    browser_lines.append(
+                        f"*{q}*$document,subdocument,xmlhttprequest,other,domain={search_engines}"
+                    )
                 browser_lines.append(
                     f'{search_engines}##{universal_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
                 )
             elif len(term) >= 5:
+                browser_lines.append(
+                    f"*{term}*$document,subdocument,xmlhttprequest,other,domain={search_engines}"
+                )
                 browser_lines.append(
                     f'{search_engines}##{universal_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
@@ -91,13 +100,11 @@ def main():
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. Silently wipe full results area (including Knowledge Panels & Profiles) when searching blocked terms,
-    #    and hide individual cards/sidebars mentioning blocked terms or domains on normal searches
+    # 5. Silently hide individual cards/sidebars mentioning blocked domains or terms on normal searches
     browser_lines.append(
-        "! 5. Silent Full-Results Wipe on Blocked Searches & Card/Sidebar Text Hiding"
+        "! 5. Hide Individual Cards & Sidebars Mentioning Blocked Domains or Terms"
     )
     text_targets = ":is(article, aside, li.b_algo, div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div#rhs, div[data-id])"
-    results_containers = ":is(div#rcnt, div#b_content, div#web_content_wrapper, section#results, main)"
     for d in domains:
         escaped_d = re.escape(d)
         browser_lines.append(
@@ -108,10 +115,6 @@ def main():
             escaped_term = re.escape(term)
             browser_lines.append(
                 f"{search_engines}##{text_targets}:has-text(/{escaped_term}/i)"
-            )
-            # Silently hide the entire results + sidebar + Profiles area when a blocked search query runs
-            browser_lines.append(
-                f"{search_engines}##{results_containers}:has-text(/{escaped_term}/i)"
             )
 
     write_file("filters.txt", browser_lines)
