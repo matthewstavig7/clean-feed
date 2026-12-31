@@ -94,19 +94,21 @@ def main():
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. Standalone All-Tab Text Matching (Safe Procedural Rules)
-    browser_lines.append("! 5. Hide All-Tab Result Cards Matching Blocked Domains or Terms in Visible Text")
+    # 5. Standalone All-Tab Text Matching (Cards + Bottom Profile Overviews)
+    browser_lines.append("! 5. Hide All-Tab Result Cards & Profile Overviews Matching Blocked Domains or Terms")
+    all_tab_cards = ":is(div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div.kp-wholepage, li.b_algo, div[data-id])"
     for d in domains:
         escaped_d = re.escape(d)
         browser_lines.append(
-            f"{search_engines}##:is(div.tF2Cxc, div.N54PNb, li.b_algo, div[data-id]):has-text(/{escaped_d}/i)"
+            f"{search_engines}##{all_tab_cards}:has-text(/{escaped_d}/i)"
         )
     for term in all_search_blocks:
         if len(term) >= 5:
             escaped_term = re.escape(term)
             browser_lines.append(
-                f"{search_engines}##:is(div.tF2Cxc, div.N54PNb, li.b_algo, div[data-id]):has-text(/{escaped_term}/i)"
+                f"{search_engines}##{all_tab_cards}:has-text(/{escaped_term}/i)"
             )
+
 
     write_file("filters.txt", browser_lines)
 
