@@ -48,7 +48,7 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide individual search & video cards for blocked domains (EXACT ORIGINAL)
+    # 2. Hide individual search & video cards for blocked domains
     if domains:
         browser_lines.append(
             "! 2. Hide Individual Search & Video Cards for Blocked Domains"
@@ -65,7 +65,7 @@ def main():
                 )
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles (ORIGINAL + +/%20 URL encoding)
+    # 3. Block search URLs AND hide matching individual image/video tiles
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append(
@@ -93,12 +93,12 @@ def main():
                 )
         browser_lines.append("")
 
-    # 4. Remove the entire Short Videos shelf (EXACT ORIGINAL)
+    # 4. Remove the entire Short Videos shelf
     browser_lines.append("! 4. Remove Entire Short Videos Shelf")
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. Google All-Tab Text Matching on Result Cards & Sidebar (SAFE APPEND)
+    # 5. Google All-Tab Text Matching on Result Cards & Sidebar
     browser_lines.append("! 5. Hide Google All-Tab Cards & Sidebar Matching Blocked Domains or Terms")
     for d in domains:
         escaped_d = re.escape(d)
@@ -111,6 +111,23 @@ def main():
             browser_lines.append(
                 f"google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/{escaped_term}/i)"
             )
+    browser_lines.append("")
+
+    # 6. Hide Google Images Related-Search Refinement Chips for Blocked Domains & Terms
+    browser_lines.append("! 6. Hide Google Images Suggestion Chips for Blocked Domains & Terms")
+    chip_bars = "google.com##:is(div.IUOThf, div.CJ85cc, g-scrolling-carousel)"
+    for d in domains:
+        root_name = d.split(".")[0]
+        if len(root_name) >= 5:
+            browser_lines.append(f'{chip_bars}:has(a[href*="{root_name}" i])')
+    for term in all_search_blocks:
+        parts = term.split()
+        if len(parts) > 1:
+            browser_lines.append(
+                f'{chip_bars}:has(a[href*="{"+".join(parts)}" i], a[href*="{"%20".join(parts)}" i])'
+            )
+        elif len(term) >= 5:
+            browser_lines.append(f'{chip_bars}:has(a[href*="{term}" i])')
 
     write_file("filters.txt", browser_lines)
 
