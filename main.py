@@ -1,5 +1,5 @@
 import os
-
+import re
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -11,11 +11,9 @@ def load_lines(filepath):
             if line.strip() and not line.startswith("#") and not line.startswith("!")
         }
 
-
 def write_file(filepath, lines):
     with open(filepath, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
-
 
 def main():
     domains = sorted(load_lines("domains.txt"))
@@ -50,7 +48,7 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide individual search & video cards for blocked domains
+    # 2. Hide individual search & video cards for blocked domains (UNCHANGED)
     if domains:
         browser_lines.append(
             "! 2. Hide Individual Search & Video Cards for Blocked Domains"
@@ -67,7 +65,7 @@ def main():
                 )
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles
+    # 3. Block search URLs AND hide matching individual image/video tiles (UNCHANGED)
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append(
@@ -91,12 +89,26 @@ def main():
                 )
         browser_lines.append("")
 
-    # 4. Remove the entire Short Videos shelf
+    # 4. Remove the entire Short Videos shelf (UNCHANGED)
     browser_lines.append("! 4. Remove Entire Short Videos Shelf")
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
+    browser_lines.append("")
+
+    # 5. Standalone All-Tab Text Matching (Safe Procedural Rules)
+    browser_lines.append("! 5. Hide All-Tab Result Cards Matching Blocked Domains or Terms in Visible Text")
+    for d in domains:
+        escaped_d = re.escape(d)
+        browser_lines.append(
+            f"{search_engines}##:is(div.tF2Cxc, div.N54PNb, li.b_algo, div[data-id]):has-text(/{escaped_d}/i)"
+        )
+    for term in all_search_blocks:
+        if len(term) >= 5:
+            escaped_term = re.escape(term)
+            browser_lines.append(
+                f"{search_engines}##:is(div.tF2Cxc, div.N54PNb, li.b_algo, div[data-id]):has-text(/{escaped_term}/i)"
+            )
 
     write_file("filters.txt", browser_lines)
-
 
 if __name__ == "__main__":
     main()
