@@ -48,7 +48,7 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide individual search & video cards for blocked domains (UNCHANGED)
+    # 2. Hide individual search & video cards for blocked domains
     if domains:
         browser_lines.append(
             "! 2. Hide Individual Search & Video Cards for Blocked Domains"
@@ -65,7 +65,7 @@ def main():
                 )
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles (UNCHANGED)
+    # 3. Block search URLs AND hide matching individual image/video tiles
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append(
@@ -89,14 +89,16 @@ def main():
                 )
         browser_lines.append("")
 
-    # 4. Remove the entire Short Videos shelf (UNCHANGED)
+    # 4. Remove the entire Short Videos shelf
     browser_lines.append("! 4. Remove Entire Short Videos Shelf")
     browser_lines.append("google.com##div.MjjYud:has(.VaiWld)")
     browser_lines.append("")
 
-    # 5. Standalone All-Tab Text Matching (Cards + Bottom Profile Overviews)
-    browser_lines.append("! 5. Hide All-Tab Result Cards & Profile Overviews Matching Blocked Domains or Terms")
-    all_tab_cards = ":is(div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div.kp-wholepage, li.b_algo, div[data-id])"
+    # 5. Standalone All-Tab Text Matching (Result Cards + Profile Overviews / Social Panels)
+    browser_lines.append(
+        "! 5. Hide All-Tab Result Cards & Profile Overviews Matching Blocked Domains or Terms"
+    )
+    all_tab_cards = ":is(div.tF2Cxc, div.N54PNb, div.MjjYud:not(:has(div.MjjYud)), div.kp-wholepage, div.liYKde, div.osrp-blk, li.b_algo, div[data-id])"
     for d in domains:
         escaped_d = re.escape(d)
         browser_lines.append(
@@ -108,7 +110,6 @@ def main():
             browser_lines.append(
                 f"{search_engines}##{all_tab_cards}:has-text(/{escaped_term}/i)"
             )
-
 
     write_file("filters.txt", browser_lines)
 
