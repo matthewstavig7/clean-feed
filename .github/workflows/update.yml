@@ -2,11 +2,11 @@ name: Auto-Update Filter Lists
 on:
   push:
     paths:
-      - '*.txt'
-      - '*.py'
-    paths-ignore:
-      - 'dns_blocklist.txt'
-      - 'filters.txt'
+      - 'domains.txt'
+      - 'searches.txt'
+      - 'thirst_terms.txt'
+      - 'exceptions.txt'
+      - 'main.py'
   schedule:
     - cron: '0 */12 * * *'
   workflow_dispatch:
