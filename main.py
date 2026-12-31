@@ -33,18 +33,14 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Layered Universal + Engine-Specific Search Filter ---
+    # --- OUTPUT 2: Pure Generic Universal Benchmark (Part A Solo) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    generic_containers = ":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid])"
+    generic_containers = ":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid])"
 
     browser_lines = [
-        "! Title: Layered Universal + Engine-Specific Search Filter",
+        "! Title: Pure Generic Universal Benchmark (Part A Solo)",
         "! Expires: 12 hours",
         f"! Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
-        "",
-        "! ==========================================",
-        "! PART A: GENERIC UNIVERSAL LAYER (ALL ENGINES)",
-        "! ==========================================",
         "",
         "! A1. Website Exceptions",
     ]
@@ -65,162 +61,41 @@ def main():
                 browser_lines.append(f"*{term}*$document,subdocument,xmlhttprequest,other")
         browser_lines.append("")
 
-    # A3. Generic Semantic Container Hiding (Domains & Terms)
-    browser_lines.append("! A3. Generic Semantic Container Hiding (Domains & Terms)")
-    for d in domains:
-        root_name = d.split(".")[0]
-        escaped_d = re.escape(d)
-        if len(root_name) >= 5:
-            browser_lines.append(
-                f'{search_engines}##{generic_containers}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
-            )
-        else:
-            browser_lines.append(
-                f'{search_engines}##{generic_containers}:has(a[href*="{d}" i], [data-href*="{d}" i])'
-            )
-        browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
+    # A3. Generic Semantic Containers + Deep Attributes + :upward(3) Tile Climbing (Domains)
+    if domains:
+        browser_lines.append("! A3. Generic Domain Hiding (Containers + Attributes + :upward)")
+        for d in domains:
+            root_name = d.split(".")[0]
+            escaped_d = re.escape(d)
+            if len(root_name) >= 5:
+                attr_match = f'a[href*="{d}" i], [data-href*="{d}" i], a[title*="{root_name}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i], img[src*="{root_name}" i], img[data-src*="{root_name}" i]'
+            else:
+                attr_match = f'a[href*="{d}" i], [data-href*="{d}" i], a[title*="{d}" i], img[src*="{d}" i]'
+            browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
+            browser_lines.append(f"{search_engines}##:is({attr_match}):upward(3)")
+            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
+        browser_lines.append("")
 
-    for term in all_search_blocks:
-        parts = term.split()
-        if len(parts) > 1:
-            spaced_slug = "-".join(parts)
-            under_slug = "_".join(parts)
-            joined = "".join(parts)
-            escaped_term = re.escape(term)
-            browser_lines.append(
-                f'{search_engines}##{generic_containers}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
-            )
-            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
-        elif len(term) >= 5:
-            escaped_term = re.escape(term)
-            browser_lines.append(
-                f'{search_engines}##{generic_containers}:has(a[href*="{term}" i], img[alt*="{term}" i])'
-            )
-            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
-    browser_lines.append("")
-
-    # ==========================================
-    # PART B: ENGINE-SPECIFIC CUSTOM OVERRIDES
-    # ==========================================
-    browser_lines.extend([
-        "! ==========================================",
-        "! PART B: ENGINE-SPECIFIC CUSTOM OVERRIDES",
-        "! ==========================================",
-        "",
-        "! B1. Google (Nested Cards, Short Videos Shelf & Suggestion Chips)",
-        "google.com##div.MjjYud:has(.VaiWld)",
-    ])
-    google_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager)"
-    google_chips = "google.com##:is(div.IUOThf, div.CJ85cc, g-scrolling-carousel)"
-    for d in domains:
-        root_name = d.split(".")[0]
-        escaped_d = re.escape(d)
-        if len(root_name) >= 5:
-            browser_lines.append(
-                f'google.com##{google_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
-            )
-            browser_lines.append(f'{google_chips}:has(a[href*="{root_name}" i])')
-        else:
-            browser_lines.append(
-                f'google.com##{google_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
-            )
-        browser_lines.append(f"google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/{escaped_d}/i)")
-
-    for term in all_search_blocks:
-        parts = term.split()
-        if len(parts) > 1:
-            spaced_slug = "-".join(parts)
-            under_slug = "_".join(parts)
-            joined = "".join(parts)
-            escaped_term = re.escape(term)
-            browser_lines.append(
-                f'google.com##{google_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
-            )
-            browser_lines.append(f"google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/{escaped_term}/i)")
-            browser_lines.append(f'{google_chips}:has(a[href*="{"+".join(parts)}" i], a[href*="{"%20".join(parts)}" i])')
-        elif len(term) >= 5:
-            escaped_term = re.escape(term)
-            browser_lines.append(
-                f'google.com##{google_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
-            )
-            browser_lines.append(f"google.com##:is(div.tF2Cxc, div.N54PNb, div#rhs):has-text(/{escaped_term}/i)")
-            browser_lines.append(f'{google_chips}:has(a[href*="{term}" i])')
-    browser_lines.append("")
-
-    # B2. Bing (Images, Videos, Shorts & Suggestion Pills)
-    browser_lines.append("! B2. Bing (Images, Videos, Shorts & Suggestion Pills)")
-    bing_cards = ":is(div.iuscp, div.dg_u, div.dg_v, div.mc_vtvc, div.mc_fgvc_u, div.mc_vtvc_con_rc, div.vr_item, div.vs_item, div.vs_cont, div.sv_item, div.b_rich, div.b_vPanel, div.b_vid)"
-    bing_chips = "bing.com##:is(div.b_rs, ul.b_vList, ul.b_hList, div.dg_b, div.irhc, div.b_car, div.vr_rc)"
-    for d in domains:
-        root_name = d.split(".")[0]
-        escaped_d = re.escape(d)
-        if len(root_name) >= 5:
-            browser_lines.append(f'bing.com##{bing_cards}:has([m*="{d}" i], [m*="{root_name}" i], a[href*="{d}" i], img[alt*="{root_name}" i])')
-            browser_lines.append(f'{bing_chips}:has(a[href*="{root_name}" i])')
-        else:
-            browser_lines.append(f'bing.com##{bing_cards}:has([m*="{d}" i], a[href*="{d}" i])')
-        browser_lines.append(f"bing.com##:is({bing_cards}, ol#b_context, div.b_entityTP):has-text(/{escaped_d}/i)")
-
-    for term in all_search_blocks:
-        parts = term.split()
-        if len(parts) > 1:
-            spaced_slug = "-".join(parts)
-            joined = "".join(parts)
-            escaped_term = re.escape(term)
-            browser_lines.append(f'bing.com##{bing_cards}:has([m*="{term}" i], [m*="{spaced_slug}" i], [m*="{joined}" i], img[alt*="{term}" i])')
-            browser_lines.append(f"bing.com##:is({bing_cards}, ol#b_context, div.b_entityTP):has-text(/{escaped_term}/i)")
-            browser_lines.append(f'{bing_chips}:has(a[href*="{"+".join(parts)}" i], a[href*="{"%20".join(parts)}" i])')
-        elif len(term) >= 5:
-            escaped_term = re.escape(term)
-            browser_lines.append(f'bing.com##{bing_cards}:has([m*="{term}" i], img[alt*="{term}" i])')
-            browser_lines.append(f"bing.com##:is({bing_cards}, ol#b_context, div.b_entityTP):has-text(/{escaped_term}/i)")
-            browser_lines.append(f'{bing_chips}:has(a[href*="{term}" i])')
-    browser_lines.append("")
-
-    # B3. DuckDuckGo (Video & Image Tiles)
-    browser_lines.append("! B3. DuckDuckGo (Video & Image Tiles)")
-    ddg_cards = ':is(div.tile--vid, div.tile--img, div.tile--img__sub, div.is-media, div[data-testid="zci-images"] div, div.module--about)'
-    for d in domains:
-        root_name = d.split(".")[0]
-        escaped_d = re.escape(d)
-        if len(root_name) >= 5:
-            browser_lines.append(f'duckduckgo.com##{ddg_cards}:has(a[href*="{d}" i], a[href*="{root_name}" i], img[alt*="{root_name}" i])')
-        else:
-            browser_lines.append(f'duckduckgo.com##{ddg_cards}:has(a[href*="{d}" i])')
-        browser_lines.append(f"duckduckgo.com##{ddg_cards}:has-text(/{escaped_d}/i)")
-
-    for term in all_search_blocks:
-        parts = term.split()
-        if len(parts) > 1:
-            escaped_term = re.escape(term)
-            browser_lines.append(f"duckduckgo.com##{ddg_cards}:has-text(/{escaped_term}/i)")
-        elif len(term) >= 5:
-            escaped_term = re.escape(term)
-            browser_lines.append(f"duckduckgo.com##{ddg_cards}:has-text(/{escaped_term}/i)")
-    browser_lines.append    # B4. Brave Search (Snippet Cards & Image/Video Tiles)
-    browser_lines.append("! B4. Brave Search (Snippet Cards & Image/Video Tiles)")
-    brave_cards = ':is(div.snippet, div.image-tile, [data-testid="image-tile"], div.grid-tile)'
-    for d in domains:
-        root_name = d.split(".")[0]
-        escaped_d = re.escape(d)
-        if len(root_name) >= 5:
-            browser_lines.append(
-                f'brave.com##{brave_cards}:has(a[href*="{d}" i], a[href*="{root_name}" i], img[alt*="{root_name}" i])'
-            )
-        else:
-            browser_lines.append(
-                f'brave.com##{brave_cards}:has(a[href*="{d}" i])'
-            )
-        browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_d}/i)")
-
-    for term in all_search_blocks:
-        parts = term.split()
-        if len(parts) > 1:
-            escaped_term = re.escape(term)
-            browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
-        elif len(term) >= 5:
-            escaped_term = re.escape(term)
-            browser_lines.append(f"brave.com##{brave_cards}:has-text(/{escaped_term}/i)")
+    # A4. Generic Semantic Containers + Deep Attributes + :upward(3) Tile Climbing (Searches & Thirst)
+    if all_search_blocks:
+        browser_lines.append("! A4. Generic Search & Thirst Hiding (Containers + Attributes + :upward)")
+        for term in all_search_blocks:
+            parts = term.split()
+            if len(parts) > 1:
+                spaced_slug = "-".join(parts)
+                under_slug = "_".join(parts)
+                joined = "".join(parts)
+                escaped_term = re.escape(term)
+                attr_match = f'a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{spaced_slug}" i], img[src*="{joined}" i]'
+                browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
+                browser_lines.append(f"{search_engines}##:is({attr_match}):upward(3)")
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
+            elif len(term) >= 5:
+                escaped_term = re.escape(term)
+                attr_match = f'a[href*="{term}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i]'
+                browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
+                browser_lines.append(f"{search_engines}##:is({attr_match}):upward(3)")
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
 
     write_file("filters.txt", browser_lines)
 
