@@ -1,51 +1,16 @@
-! Title: Pure Generic Universal Benchmark (Part A Solo)
+! Title: Pure Generic Universal Search Filter (Part A Only)
 ! Expires: 12 hours
 ! Domains: 8 | Searches: 2 | Thirst Terms: 8
 
-! A1. Website Exceptions
+! A1. Website & Search Autocomplete Exceptions (Prevents Search Bar Glitches)
+@@||https://duckduckgo.com^
+@@||https://google.com^
+@@||https://bing.com
+@@||https://brave.com
 @@||github.com^$document
 @@||github.com^$elemhide
 
-! A2. Universal Search Query URL Blocks
-*adriana%20chechik*$document,subdocument,xmlhttprequest,other
-*adriana+chechik*$document,subdocument,xmlhttprequest,other
-*adriana-chechik*$document,subdocument,xmlhttprequest,other
-*adrianachechik*$document,subdocument,xmlhttprequest,other
-*bikini%20haul*$document,subdocument,xmlhttprequest,other
-*bikini+haul*$document,subdocument,xmlhttprequest,other
-*bikini-haul*$document,subdocument,xmlhttprequest,other
-*bikinihaul*$document,subdocument,xmlhttprequest,other
-*boudoir%20shoot*$document,subdocument,xmlhttprequest,other
-*boudoir+shoot*$document,subdocument,xmlhttprequest,other
-*boudoir-shoot*$document,subdocument,xmlhttprequest,other
-*boudoirshoot*$document,subdocument,xmlhttprequest,other
-*micro%20bikini*$document,subdocument,xmlhttprequest,other
-*micro+bikini*$document,subdocument,xmlhttprequest,other
-*micro-bikini*$document,subdocument,xmlhttprequest,other
-*microbikini*$document,subdocument,xmlhttprequest,other
-*see%20through%20try%20on*$document,subdocument,xmlhttprequest,other
-*see+through+try+on*$document,subdocument,xmlhttprequest,other
-*see-through-try-on*$document,subdocument,xmlhttprequest,other
-*seethroughtryon*$document,subdocument,xmlhttprequest,other
-*softcore*$document,subdocument,xmlhttprequest,other
-*sophie%20rain*$document,subdocument,xmlhttprequest,other
-*sophie+rain*$document,subdocument,xmlhttprequest,other
-*sophie-rain*$document,subdocument,xmlhttprequest,other
-*sophierain*$document,subdocument,xmlhttprequest,other
-*thirst%20trap*$document,subdocument,xmlhttprequest,other
-*thirst+trap*$document,subdocument,xmlhttprequest,other
-*thirst-trap*$document,subdocument,xmlhttprequest,other
-*thirsttrap*$document,subdocument,xmlhttprequest,other
-*thirst%20traps*$document,subdocument,xmlhttprequest,other
-*thirst+traps*$document,subdocument,xmlhttprequest,other
-*thirst-traps*$document,subdocument,xmlhttprequest,other
-*thirsttraps*$document,subdocument,xmlhttprequest,other
-*wardrobe%20malfunction*$document,subdocument,xmlhttprequest,other
-*wardrobe+malfunction*$document,subdocument,xmlhttprequest,other
-*wardrobe-malfunction*$document,subdocument,xmlhttprequest,other
-*wardrobemalfunction*$document,subdocument,xmlhttprequest,other
-
-! A3. Generic Domain Hiding (Containers + Attributes + :upward)
+! A2. Generic Domain Hiding (Containers + Attributes + :upward)
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]):has(a[href*="aznude.com" i], [data-href*="aznude.com" i], a[title*="aznude" i], a[aria-label*="aznude" i], img[alt*="aznude" i], img[src*="aznude" i], img[data-src*="aznude" i])
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(a[href*="aznude.com" i], [data-href*="aznude.com" i], a[title*="aznude" i], a[aria-label*="aznude" i], img[alt*="aznude" i], img[src*="aznude" i], img[data-src*="aznude" i]):upward(3)
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]):has-text(/aznude\.com/i)
@@ -71,7 +36,7 @@ google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org#
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(a[href*="stripchat.com" i], [data-href*="stripchat.com" i], a[title*="stripchat" i], a[aria-label*="stripchat" i], img[alt*="stripchat" i], img[src*="stripchat" i], img[data-src*="stripchat" i]):upward(3)
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]):has-text(/stripchat\.com/i)
 
-! A4. Generic Search & Thirst Hiding (Containers + Attributes + :upward)
+! A3. Generic Search & Thirst Hiding (Containers + Attributes + :upward)
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]):has(a[href*="adriana-chechik" i], a[href*="adriana_chechik" i], a[href*="adrianachechik" i], a[title*="adriana chechik" i], img[alt*="adriana chechik" i], img[src*="adriana-chechik" i], img[src*="adrianachechik" i])
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(a[href*="adriana-chechik" i], a[href*="adriana_chechik" i], a[href*="adrianachechik" i], a[title*="adriana chechik" i], img[alt*="adriana chechik" i], img[src*="adriana-chechik" i], img[src*="adrianachechik" i]):upward(3)
 google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org##:is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]):has-text(/adriana\ chechik/i)
