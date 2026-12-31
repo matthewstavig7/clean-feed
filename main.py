@@ -31,9 +31,9 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: 100% Native Zero-Lag Browser Filter ---
+    # --- OUTPUT 2: Pure, Zero-Lag Browser Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = "div.MjjYud > div, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
+    link_cards = "div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -47,25 +47,30 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # 2. Hide search links, redirects & video cards for blocked domains (Native CSS - 0ms)
+    # 2. Hide individual search & video cards for blocked domains
     if domains:
-        browser_lines.append("! 2. Hide Search Links, Redirects & Video Cards for Blocked Domains")
+        browser_lines.append("! 2. Hide Individual Search & Video Cards for Blocked Domains")
         for d in domains:
             root_name = d.split(".")[0]
-            browser_lines.append(
-                f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
-            )
+            if len(root_name) >= 5:
+                browser_lines.append(
+                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
+                )
+            else:
+                browser_lines.append(
+                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
+                )
         browser_lines.append("")
 
-    # 2b. Hide Google's DMCA / LumenDatabase copyright removal notices (Native CSS - 0ms)
+    # 2b. Hide Google's DMCA / LumenDatabase copyright removal notices (All, Images & Videos)
     browser_lines.append("! 2b. Hide DMCA Copyright Removal Notices")
-    browser_lines.append('google.com##div#ofr, div.card-section:has(a[href*="lumendatabase.org" i]), div.uzjuOe:has(a[href*="lumendatabase.org" i])')
+    browser_lines.append('google.com##div#ofr, p#ofr, #botstuff p:has(a[href*="lumendatabase.org" i]), #botstuff div.card-section:has(a[href*="lumendatabase.org" i]), div.uzjuOe:has(a[href*="lumendatabase.org" i])')
     browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching image/video tiles natively (0ms overhead)
+    # 3. Block search URLs AND hide matching individual image/video tiles
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
-        browser_lines.append("! 3. Search Query Blocks & Native Image/Video Tile Hiding")
+        browser_lines.append("! 3. Search Query Blocks & Individual Image/Video Tile Hiding")
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
@@ -82,11 +87,6 @@ def main():
                 browser_lines.append(
                     f'{search_engines}##{link_cards}:has(a[href*="{term}" i], [data-href*="{term}" i], img[alt*="{term}" i], a[aria-label*="{term}" i])'
                 )
-        browser_lines.append("")
-
-    # 4. Hide ONLY images explicitly blurred by HaramBlur
-    browser_lines.append("! 4. Hide Blurred Images Only")
-    browser_lines.append('*##img[style*="blur("], video[style*="blur("]')
 
     write_file("filters.txt", browser_lines)
 
