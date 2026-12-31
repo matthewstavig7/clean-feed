@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04a"
+VERSION = "v1.04b"
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -40,9 +40,9 @@ def main():
 
     # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
-    not_search_bar = ':not(header *, nav *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *)'
-    not_search_wrapper = ':not([role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [id*="searchbox"], [id*="searchform"], .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
-    # :is(#search, #rcnt) div[data-hveid] ensures div[data-hveid] only matches inside search results, never on Google's homepage
+    not_search_bar = ':not(header *, nav *, [role="navigation"] *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, #hdtb *, #top_nav *, #b_header *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *)'
+    not_search_wrapper = ':not([role="navigation"], [role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [id*="searchbox"], [id*="searchform"], #hdtb, #top_nav, #b_header, .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
+    # :is(#search, #rcnt) div[data-hveid] ensures div[data-hveid] only matches inside search results, never on Google's homepage or tab bar
     generic_containers = f":is(article, li, figure, aside, div[data-id], div[data-ri], :is(#search, #rcnt) div[data-hveid], div[data-testid]){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
@@ -70,7 +70,7 @@ def main():
                 attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], a[title*="{d}" i], img[src*="{d}" i]){not_search_bar}'
             browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
             browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/\\b{escaped_d}\\b/i)")
+            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
         browser_lines.append("")
 
     # A3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
@@ -88,7 +88,8 @@ def main():
                 attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{plus_slug}" i], a[href*="{pct_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{spaced_slug}" i], img[src*="{plus_slug}" i], img[src*="{pct_slug}" i], img[src*="{joined}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
                 browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/\\b{escaped_term}\\b/i)")
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
+                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{re.escape(joined)}/i)")
             elif len(term) >= 5:
                 escaped_term = re.escape(term)
                 attr_match = f':is(a[href*="{term}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i]){not_search_bar}'
