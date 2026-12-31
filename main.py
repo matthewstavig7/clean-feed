@@ -1,26 +1,89 @@
-from utils import load_lines, write_file
-from core_builder import build_core_filters
-from media_builder import build_media_filters
+import os
+import re
+
+def load_lines(filepath):
+    if not os.path.exists(filepath):
+        return set()
+    with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+        return {
+            line.strip().lower()
+            for line in f
+            if line.strip() and not line.startswith("#") and not line.startswith("!")
+        }
+
+def write_file(filepath, lines):
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
 
 def main():
-    terms = sorted(load_lines("terms.txt"))
+    domains = sorted(load_lines("domains.txt"))
+    searches = sorted(load_lines("searches.txt"))
+    thirst = sorted(load_lines("thirst_terms.txt"))
     exceptions = sorted({"github.com"} | load_lines("exceptions.txt"))
 
-    header = [
-        "! Title: High-Precision Explicit & Media Filter",
+    # --- OUTPUT 1: Pure DNS Blocklist for AdGuard Home ---
+    dns_lines = [
+        "! Title: Custom AdGuard Home Domain Blocklist",
         "! Expires: 12 hours",
-        f"! Active Terms: {len(terms)} | Exempt Sites: {len(exceptions)}",
+        f"! Total Domains: {len(domains)}",
         ""
     ]
+    for d in domains:
+        dns_lines.append(f"||{d}^")
+    write_file("dns_blocklist.txt", dns_lines)
 
-    core_rules = build_core_filters(terms, exceptions)
-    media_rules = build_media_filters(terms, exceptions)
+    # --- OUTPUT 2: Zero-Overlap Browser Companion Filter ---
+    search_engines = "google.com,bing.com,duckduckgo.com"
+    social_feeds = "reddit.com,x.com"
+    search_cards = "div.MjjYud > div, div.g, div.tF2Cxc, div.usJj9c, table.jmjoTe, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id]"
 
-    # Single combined file for your devices
-    write_file("filters.txt", header + core_rules + media_rules)
+    browser_lines = [
+        "! Title: AdGuard Home Companion Browser Filter",
+        "! Expires: 12 hours",
+        f"! Domains Hidden: {len(domains)} | Search Blocks: {len(searches)} | Thirst Terms: {len(thirst)}",
+        "",
+        "! 1. Website Exceptions",
+    ]
+    for d in exceptions:
+        browser_lines.append(f"@@||{d}^$document")
+        browser_lines.append(f"@@||{d}^$elemhide")
+    browser_lines.append("")
 
-    # Standalone copy if you ever want to paste media rules elsewhere
-    write_file("media_filters.txt", header + media_rules)
+    # 2. Hide search links, sublinks, images & videos pointing to blocked DNS domains
+    if domains:
+        browser_lines.append("! 2. Hide Search Links & Sublinks Pointing to Blocked DNS Domains")
+        for d in domains:
+            browser_lines.append(f'{search_engines}##{search_cards}:has(a[href*="{d}" i])')
+        browser_lines.append("")
+
+    # 3. Block specific search queries & URLs (auto-expands spaced & no-space names)
+    if searches:
+        browser_lines.append("! 3. Search Query & URL Path Blocks")
+        for term in searches:
+            parts = term.split()
+            if len(parts) > 1:
+                browser_lines.append(f"*{'*'.join(parts)}*$document")
+                browser_lines.append(f"*{''.join(parts)}*$document")
+            elif len(term) >= 4:
+                browser_lines.append(f"*{term}*$document")
+        browser_lines.append("")
+
+    # 4. Hide thirst-trap & softcore bait cards
+    if thirst:
+        escaped_thirst = "|".join(re.escape(t) for t in thirst)
+        browser_lines.append("! 4. Thirst-Trap & Softcore Bait Removal")
+        browser_lines.append(f"{search_engines}#?#{search_cards}:has-text(/\\b({escaped_thirst})\\b/i)")
+        browser_lines.append(f"{social_feeds}#?#article, shreddit-post:has-text(/\\b({escaped_thirst})\\b/i)")
+        for t in thirst:
+            browser_lines.append(f'{search_engines}##div[data-ri]:has(img[alt*="{t}" i]), div[data-id]:has(img[alt*="{t}" i])')
+        browser_lines.append("")
+
+    # 5. Complete removal for Layer 3 Visual AI (Halal View / HaramBlur)
+    browser_lines.append("! 5. Complete Removal for Layer 3 Visual AI Flags")
+    browser_lines.append('*##img[style*="blur("], video[style*="blur("], [class*="haramblur" i], [class*="halal" i]')
+    browser_lines.append(f'{search_engines},{social_feeds}##div.MjjYud > div:has([style*="blur("], [class*="halal" i]), div[data-ri]:has([style*="blur("], [class*="halal" i]), div[data-id]:has([style*="blur("], [class*="halal" i]), article:has([style*="blur("], [class*="halal" i]), shreddit-post:has([style*="blur("], [class*="halal" i])')
+
+    write_file("filters.txt", browser_lines)
 
 if __name__ == "__main__":
     main()
