@@ -1,5 +1,4 @@
 import os
-import re
 
 
 def load_lines(filepath):
@@ -37,7 +36,7 @@ def main():
 
     # --- OUTPUT 2: Zero-Lag Browser Companion Filter ---
     search_engines = "google.com,bing.com,duckduckgo.com"
-    link_cards = ":is(div.MjjYud:not(:has(div.MjjYud:has(h3))), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
+    link_cards = ":is(div.MjjYud:not(:has(div.MjjYud)), div.N54PNb, div.srKXP, div.g, div.tF2Cxc, div.WlydOe, div.PmEWq, div.rIRoKf, div.sATSHe, video-voyager, li.b_algo, div[data-ri], div[data-id])"
 
     browser_lines = [
         "! Title: Zero-Lag AdGuard Home Companion Filter",
@@ -58,26 +57,24 @@ def main():
         )
         for d in domains:
             root_name = d.split(".")[0]
-            escaped_domain = re.escape(d)
             if len(root_name) >= 5:
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i], :is(cite, span, h3):has-text(/{escaped_domain}/i))'
+                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], a[aria-label*="{root_name}" i], img[alt*="{root_name}" i])'
                 )
             else:
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i], :is(cite, span, h3):has-text(/{escaped_domain}/i))'
+                    f'{search_engines}##{link_cards}:has(a[href*="{d}" i], [data-href*="{d}" i])'
                 )
         browser_lines.append("")
 
-    # 3. Block search URLs AND hide matching individual image/video tiles & text cards
+    # 3. Block search URLs AND hide matching individual image/video tiles
     all_search_blocks = sorted(set(searches) | set(thirst))
     if all_search_blocks:
         browser_lines.append(
-            "! 3. Search Query Blocks & Individual Image/Video/Text Tile Hiding"
+            "! 3. Search Query Blocks & Individual Image/Video Tile Hiding"
         )
         for term in all_search_blocks:
             parts = term.split()
-            escaped_term = re.escape(term)
             if len(parts) > 1:
                 spaced_slug = "-".join(parts)
                 under_slug = "_".join(parts)
@@ -85,12 +82,12 @@ def main():
                 browser_lines.append(f"*{'*'.join(parts)}*$document,xmlhttprequest")
                 browser_lines.append(f"*{joined}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i], :is(h3, span, div):has-text(/{escaped_term}/i))'
+                    f'{search_engines}##{link_cards}:has(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], img[alt*="{term}" i])'
                 )
             elif len(term) >= 5:
                 browser_lines.append(f"*{term}*$document,xmlhttprequest")
                 browser_lines.append(
-                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i], :is(h3, span, div):has-text(/{escaped_term}/i))'
+                    f'{search_engines}##{link_cards}:has(a[href*="{term}" i], img[alt*="{term}" i])'
                 )
         browser_lines.append("")
 
@@ -103,4 +100,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
