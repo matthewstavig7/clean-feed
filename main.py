@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.02"
+VERSION = "v1.00"
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -38,14 +38,14 @@ def main():
         dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Pure Uniform Generic Search Filter (Part A Only) ---
+    # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
     not_search_bar = ':not(header *, nav *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *)'
     not_search_wrapper = ':not([role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [id*="searchbox"], [id*="searchform"], .acp-wrap)'
     generic_containers = f":is(article, li, figure, aside, div[data-id], div[data-ri], div[data-hveid], div[data-testid]){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
-        f"! Title: Pure Uniform Generic Search Filter ({VERSION})",
+        f"! Title: Pure Generic Universal Search Filter ({VERSION})",
         f"! Version: {VERSION} (Built: {built_at})",
         "! Expires: 12 hours",
         f"! Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
@@ -59,7 +59,7 @@ def main():
 
     # A2. Generic Semantic Container Hiding (Blocked Domains)
     if domains:
-        browser_lines.append("! A2. Generic Domain Hiding (Uniform Across All Engines)")
+        browser_lines.append("! A2. Generic Domain Hiding (Containers + Attributes + :upward)")
         for d in domains:
             root_name = d.split(".")[0]
             escaped_d = re.escape(d)
@@ -68,12 +68,13 @@ def main():
             else:
                 attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], a[title*="{d}" i], img[src*="{d}" i]){not_search_bar}'
             browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
+            browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
             browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
         browser_lines.append("")
 
     # A3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
     if all_search_blocks:
-        browser_lines.append("! A3. Generic Search & Thirst Hiding (Uniform Across All Engines)")
+        browser_lines.append("! A3. Generic Search & Thirst Hiding (Containers + Attributes + :upward)")
         for term in all_search_blocks:
             parts = term.split()
             if len(parts) > 1:
@@ -83,11 +84,13 @@ def main():
                 escaped_term = re.escape(term)
                 attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{joined}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{spaced_slug}" i], img[src*="{joined}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
+                browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
                 browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
             elif len(term) >= 5:
                 escaped_term = re.escape(term)
                 attr_match = f':is(a[href*="{term}" i], a[title*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i]){not_search_bar}'
                 browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
+                browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
                 browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
 
     write_file("filters.txt", browser_lines)
