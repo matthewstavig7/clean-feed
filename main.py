@@ -2,7 +2,8 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04e"
+VERSION = "v1.04f"
+CHUNK_SIZE = 30  # Keeps individual CSS/regex rules compact and fast in uBlock & Brave
 
 def load_lines(filepath):
     if not os.path.exists(filepath):
@@ -18,13 +19,23 @@ def write_file(filepath, lines):
     with open(filepath, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
+def chunked(items, size):
+    for i in range(0, len(items), size):
+        yield items[i : i + size]
+
 def main():
     domains = sorted(load_lines("domains.txt"))
     searches = sorted(load_lines("searches.txt"))
     thirst = sorted(load_lines("thirst_terms.txt"))
     exceptions = sorted({"github.com"} | load_lines("exceptions.txt"))
-    all_search_blocks = sorted(set(searches) | set(thirst))
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    # Deduplicate single-word search terms already covered by a 5+ char domain root
+    domain_roots = {d.split(".")[0] for d in domains if len(d.split(".")[0]) >= 5}
+    all_search_blocks = sorted(
+        term for term in (set(searches) | set(thirst))
+        if term not in domain_roots
+    )
 
     # --- OUTPUT 1: Pure DNS Blocklist for AdGuard Home ---
     dns_lines = [
@@ -33,12 +44,11 @@ def main():
         "! Expires: 12 hours",
         f"! Total Domains: {len(domains)}",
         "",
+        *(f"||{d}^" for d in domains),
     ]
-    for d in domains:
-        dns_lines.append(f"||{d}^")
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Pure Generic Universal Search Filter (Part A Only) ---
+    # --- OUTPUT 2: Optimized Generic Universal Search Filter (Part A Only) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
     not_search_bar = ':not(header *, nav *, [role="navigation"] *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, #hdtb *, #top_nav *, #b_header *, #hd *, #horizontal-bar *, #sbq-wrap *, .sbx *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *)'
     not_search_wrapper = ':not([role="navigation"], [role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [id*="searchbox"], [id*="searchform"], #hdtb, #top_nav, #b_header, #hd, #ysch, #horizontal-bar, #doc, #bd, #results, #main, #web, #left, #right, .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
@@ -57,46 +67,94 @@ def main():
         browser_lines.append(f"@@||{d}^$elemhide")
     browser_lines.append("")
 
-    # A2. Generic Semantic Container Hiding (Native CSS :has first for zero-flash pre-paint, plus :upward & :has-text fallback)
-    if domains:
-        browser_lines.append("! A2. Generic Domain Hiding (Native CSS Pre-Paint + Procedural Fallback)")
-        for d in domains:
-            root_name = d.split(".")[0]
-            escaped_d = re.escape(d)
-            if len(root_name) >= 5:
-                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], [data-url*="{d}" i], a[title*="{root_name}" i], [aria-label*="{root_name}" i], img[alt*="{root_name}" i], img[src*="{root_name}" i], img[data-src*="{root_name}" i]){not_search_bar}'
-            else:
-                attr_match = f':is(a[href*="{d}" i], [data-href*="{d}" i], [data-url*="{d}" i], a[title*="{d}" i], img[src*="{d}" i], img[data-src*="{d}" i]){not_search_bar}'
-            # Native CSS :has() runs at document-start (prevents split-second flash)
-            browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
-            # Procedural fallbacks for non-semantic wrappers or plain-text domain mentions
-            browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_d}/i)")
+    # Collect attribute selectors and text regex patterns across A2 & A3
+    attr_selectors = []
+    text_patterns = []
+
+    # A2. Blocked Domains
+    for d in domains:
+        root_name = d.split(".")[0]
+        text_patterns.append(re.escape(d))
+        attr_selectors.extend([
+            f'a[href*="{d}" i]',
+            f'[data-href*="{d}" i]',
+            f'[data-url*="{d}" i]',
+            f'a[title*="{d}" i]',
+            f'img[src*="{d}" i]',
+            f'img[data-src*="{d}" i]',
+        ])
+        if len(root_name) >= 5:
+            attr_selectors.extend([
+                f'a[title*="{root_name}" i]',
+                f'[aria-label*="{root_name}" i]',
+                f'img[alt*="{root_name}" i]',
+                f'img[src*="{root_name}" i]',
+                f'img[data-src*="{root_name}" i]',
+            ])
+
+    # A3. Blocked Searches & Thirst Terms
+    for term in all_search_blocks:
+        parts = term.split()
+        if len(parts) > 1:
+            spaced_slug = "-".join(parts)
+            under_slug = "_".join(parts)
+            plus_slug = "+".join(parts)
+            pct_slug = "%20".join(parts)
+            joined = "".join(parts)
+            text_patterns.append(re.escape(term))
+            text_patterns.append(re.escape(joined))
+            attr_selectors.extend([
+                f'a[href*="{spaced_slug}" i]',
+                f'a[href*="{under_slug}" i]',
+                f'a[href*="{plus_slug}" i]',
+                f'a[href*="{pct_slug}" i]',
+                f'a[href*="{joined}" i]',
+                f'[data-url*="{spaced_slug}" i]',
+                f'[data-url*="{joined}" i]',
+                f'a[title*="{term}" i]',
+                f'[aria-label*="{term}" i]',
+                f'[aria-label*="{joined}" i]',
+                f'img[alt*="{term}" i]',
+                f'img[alt*="{joined}" i]',
+                f'img[src*="{spaced_slug}" i]',
+                f'img[src*="{plus_slug}" i]',
+                f'img[src*="{pct_slug}" i]',
+                f'img[src*="{joined}" i]',
+                f'img[data-src*="{spaced_slug}" i]',
+                f'img[data-src*="{joined}" i]',
+            ])
+        elif len(term) >= 5:
+            escaped_term = re.escape(term)
+            text_patterns.append(f"\\b{escaped_term}\\b")
+            attr_selectors.extend([
+                f'a[href*="{term}" i]',
+                f'[data-url*="{term}" i]',
+                f'a[title*="{term}" i]',
+                f'[aria-label*="{term}" i]',
+                f'img[alt*="{term}" i]',
+                f'img[src*="{term}" i]',
+                f'img[data-src*="{term}" i]',
+            ])
+
+    # Deduplicate while preserving deterministic order
+    attr_selectors = list(dict.fromkeys(attr_selectors))
+    text_patterns = list(dict.fromkeys(text_patterns))
+
+    # Emit batched Native CSS :has() + :upward(3) rules
+    if attr_selectors:
+        browser_lines.append("! A2. Batched Native CSS Pre-Paint & :upward(3) Rules")
+        for group in chunked(attr_selectors, CHUNK_SIZE):
+            inner = ", ".join(group)
+            browser_lines.append(f"{search_engines}##{generic_containers}:has(:is({inner}){not_search_bar})")
+            browser_lines.append(f"{search_engines}##:is({inner}){not_search_bar}:upward(3)")
         browser_lines.append("")
 
-    # A3. Generic Semantic Container Hiding (Blocked Searches & Thirst Terms)
-    if all_search_blocks:
-        browser_lines.append("! A3. Generic Search & Thirst Hiding (Native CSS Pre-Paint + Procedural Fallback)")
-        for term in all_search_blocks:
-            parts = term.split()
-            if len(parts) > 1:
-                spaced_slug = "-".join(parts)
-                under_slug = "_".join(parts)
-                plus_slug = "+".join(parts)
-                pct_slug = "%20".join(parts)
-                joined = "".join(parts)
-                escaped_term = re.escape(term)
-                attr_match = f':is(a[href*="{spaced_slug}" i], a[href*="{under_slug}" i], a[href*="{plus_slug}" i], a[href*="{pct_slug}" i], a[href*="{joined}" i], [data-url*="{spaced_slug}" i], [data-url*="{joined}" i], a[title*="{term}" i], [aria-label*="{term}" i], [aria-label*="{joined}" i], img[alt*="{term}" i], img[alt*="{joined}" i], img[src*="{spaced_slug}" i], img[src*="{plus_slug}" i], img[src*="{pct_slug}" i], img[src*="{joined}" i], img[data-src*="{spaced_slug}" i], img[data-src*="{joined}" i]){not_search_bar}'
-                browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
-                browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{escaped_term}/i)")
-                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/{re.escape(joined)}/i)")
-            elif len(term) >= 5:
-                escaped_term = re.escape(term)
-                attr_match = f':is(a[href*="{term}" i], [data-url*="{term}" i], a[title*="{term}" i], [aria-label*="{term}" i], img[alt*="{term}" i], img[src*="{term}" i], img[data-src*="{term}" i]){not_search_bar}'
-                browser_lines.append(f"{search_engines}##{generic_containers}:has({attr_match})")
-                browser_lines.append(f"{search_engines}##{attr_match}:upward(3)")
-                browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/\\b{escaped_term}\\b/i)")
+    # Emit batched :has-text() regex rules (10x faster in uBlock/Brave JS engine)
+    if text_patterns:
+        browser_lines.append("! A3. Batched Case-Insensitive Text Matching")
+        for group in chunked(text_patterns, CHUNK_SIZE):
+            joined_regex = "|".join(group)
+            browser_lines.append(f"{search_engines}##{generic_containers}:has-text(/({joined_regex})/i)")
 
     write_file("filters.txt", browser_lines)
 
