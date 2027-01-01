@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.MjjYud, video-voyager, div.isv-r, div.SoaBEf, div.kp-wholepage, div.osrp-blk, div.I6TXqe, div[data-attrid], div.wx62f, div.YzCcne, div.AJLUJb, div.s75CSd, div.oIk2Cb",
+    "google.com": "div.MjjYud, video-voyager, div.isv-r, div.SoaBEf, div.kp-wholepage, div.kp-wholepage-osrp, div.osrp-blk, div.I6TXqe, div[data-attrid], div.wx62f, div.YzCcne, div.M8OgIe, div.hdzaWe, div.AJLUJb, div.s75CSd, div.oIk2Cb, #jOAHU, div.A6K0A",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
@@ -34,11 +34,13 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append("")
 
     if "google.com" in engine_set:
-        lines.append("! Specific (google.com) — Short Videos & Infinite Scroll Cards via :upward()")
+        lines.append("! Specific (google.com) — Short Videos, Right Sidebar (#rhs) & Infinite Scroll")
         for group in chunked(attr_selectors, CHUNK_SIZE):
             lines.append(f"google.com###rso :is({', '.join(group)}):upward(div[data-hveid])")
+            lines.append(f"google.com###rhs:has(:is({', '.join(group)}))")
         for group in chunked(text_patterns, CHUNK_SIZE):
             lines.append(f"google.com###rso div[data-hveid]:has-text(/({'|'.join(group)})/i):not(:has(#rso))")
+            lines.append(f"google.com###rhs:has-text(/({'|'.join(group)})/i)")
 
         lines.append("! Specific (google.com) — Top Query Refinement Pills")
         google_pill_target = ':is(#hdtb, #top_nav, #extabar, #appbar) a[href*="/search?q="]:not([role="tab"])'
@@ -49,7 +51,7 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
 
         lines.extend([
             "! Specific (google.com) — Hide Duplicate DMCA / Lumen Notices on Infinite Scroll",
-            'google.com##a[href*="lumendatabase.org"]:upward(2)',
+            'google.com##a[href*="lumendatabase.org"]:upward(3)',
             "",
         ])
 
