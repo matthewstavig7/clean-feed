@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.MjjYud, video-voyager, div.isv-r, div.SoaBEf, div.kp-wholepage, div.osrp-blk, div.I6TXqe, div[data-al], div.M8OgIe, div.hdzaWe, div.AJLUJb, div.s75CSd, div.oIk2Cb, div.sV2PRc, div.L8e7be",
+    "google.com": "div.MjjYud, video-voyager, div.isv-r, div.SoaBEf, div.kp-wholepage, div.osrp-blk, div.I6TXqe, div[data-attrid*='kc:/'], div.wx62f, div.YzCcne, div[data-al], div.M8OgIe, div.hdzaWe, div.AJLUJb, div.s75CSd, div.oIk2Cb, div.kSFuOd, div[data-vid], div.sV2PRc, div.L8e7be",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
@@ -42,7 +42,8 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
             lines.append(f"google.com##{google_pill_target}:has-text(/({'|'.join(group)})/i)")
         lines.extend([
             "! Specific (google.com) — Hide Duplicate DMCA / Lumen Notices on Infinite Scroll",
-            "google.com##:is(#ofr, div.card-section):has-text(/DMCA|Digital Millennium Copyright Act|lumendatabase\\.org/i)",
+            'google.com##div:has(> a[href*="lumendatabase.org"])',
+            'google.com##:is(#ofr, div.card-section):has-text(/DMCA|Digital Millennium Copyright Act|lumendatabase\\.org/i)',
             "",
         ])
 
