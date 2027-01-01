@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.05a"
+VERSION = "v1.05b"
 CHUNK_SIZE = 30
 
 def load_lines(filepath):
@@ -100,20 +100,27 @@ def main():
             spaced_slug = "-".join(parts)
             under_slug = "_".join(parts)
             dot_slug = ".".join(parts)
+            x_slug = "x".join(parts)
             plus_slug = "+".join(parts)
             pct_slug = "%20".join(parts)
             joined = "".join(parts)
-            flex_regex = r".?".join(regex_escape(p) for p in parts)
-            text_patterns.append(f"\\b{flex_regex}\\b")
+            text_patterns.extend([
+                regex_escape(term),
+                regex_escape(joined),
+                regex_escape(dot_slug),
+                regex_escape(x_slug),
+            ])
             attr_selectors.extend([
                 f'a[href*="{spaced_slug}" i]',
                 f'a[href*="{under_slug}" i]',
                 f'a[href*="{dot_slug}" i]',
+                f'a[href*="{x_slug}" i]',
                 f'a[href*="{plus_slug}" i]',
                 f'a[href*="{pct_slug}" i]',
                 f'a[href*="{joined}" i]',
                 f'[data-url*="{spaced_slug}" i]',
                 f'[data-url*="{dot_slug}" i]',
+                f'[data-url*="{x_slug}" i]',
                 f'[data-url*="{joined}" i]',
                 f'a[title*="{term}" i]',
                 f'a[title*="{dot_slug}" i]',
