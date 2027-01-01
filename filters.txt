@@ -1,5 +1,5 @@
-! Title: Universal Content & Search Filter (v1.07.133)
-! Version: v1.07.133 (Built: 2027-01-01 14:26 UTC)
+! Title: Universal Content & Search Filter (v1.07.134)
+! Version: v1.07.134 (Built: 2027-01-01 19:29 UTC)
 ! Expires: 12 hours
 ! Engines: 7 | Domains: 8 | Searches: 2 | Thirst Terms: 8
 
