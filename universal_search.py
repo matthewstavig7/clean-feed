@@ -45,7 +45,7 @@ def build_patterns(domains, all_search_blocks):
             dot_slug = ".".join(parts)
             text_patterns.append(r".?".join(regex_escape(p) for p in parts))
 
-            for sep in ("-", "_", ".", "+", "%20"):
+            for sep in ("-", "_", ".", "x", "+", "%20"):
                 add_token_attrs(attr_selectors, sep.join(parts), include_labels=False)
             add_token_attrs(attr_selectors, joined, include_labels=True)
 
