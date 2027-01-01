@@ -1,5 +1,5 @@
-! Title: Custom AdGuard Home Domain Blocklist (v1.05b)
-! Version: v1.05b (Built: 2027-01-01 10:35 UTC)
+! Title: Custom AdGuard Home Domain Blocklist (v1.06-partA)
+! Version: v1.06-partA (Built: 2027-01-01 11:14 UTC)
 ! Expires: 12 hours
 ! Total Domains: 8
 
