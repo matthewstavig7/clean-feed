@@ -4,6 +4,7 @@ SPECIFIC_ENGINE_CONTAINERS = {
     "google.com": "div.MjjYud, video-voyager",
     "bing.com": "div.mc_vtvc, div.mmlp",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
+    "brave.com": "button.image-result",
 }
 
 def generate_specific_search_engines(engines, attr_selectors, text_patterns):
@@ -29,6 +30,12 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append(f"! Specific ({chip_prefix}) — Query Expansion Pill Chips")
         for group in chunked(text_patterns, CHUNK_SIZE):
             lines.append(f"{chip_prefix}##li.chip:has-text(/({'|'.join(group)})/i)")
+        lines.append("")
+
+    if "google.com" in engine_set and text_patterns:
+        lines.append("! Specific (google.com) — Top Query Refinement Pills")
+        for group in chunked(text_patterns, CHUNK_SIZE):
+            lines.append(f'google.com##:is(div[role="listitem"], a.dg6jd, div.zItAnd):has-text(/({"|".join(group)})/i)')
         lines.append("")
 
     if "ecosia.org" in engine_set:
