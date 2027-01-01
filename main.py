@@ -1,6 +1,6 @@
 import os
 from datetime import datetime, timezone
-from universal_search import build_patterns
+from universal_search import build_patterns, generate_universal_search
 from specific_search_engines import generate_specific_search_engines
 
 BASE_VERSION = "v1.07"
@@ -74,7 +74,7 @@ def main():
     ]
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Browser Cosmetic Filter (Part B Only) ---
+    # --- OUTPUT 2: Browser Cosmetic Filter (Universal + Specific) ---
     attr_selectors, text_patterns = build_patterns(domains, all_search_blocks)
 
     browser_lines = [
@@ -83,9 +83,7 @@ def main():
         "! Expires: 12 hours",
         f"! Engines: {len(engines)} | Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
-        "! Website Exceptions",
-        *(f"@@||{d}^{rule}" for d in exceptions for rule in ("$document", "$elemhide")),
-        "",
+        *generate_universal_search(engines, exceptions, attr_selectors, text_patterns),
         *generate_specific_search_engines(engines, attr_selectors, text_patterns),
     ]
     write_file("filters.txt", browser_lines)
