@@ -50,6 +50,7 @@ def build_patterns(domains, all_search_blocks):
             text_patterns.extend([
                 regex_escape(term),
                 regex_escape(joined),
+                regex_escape(under_slug),
                 regex_escape(dot_slug),
                 regex_escape(x_slug),
             ])
