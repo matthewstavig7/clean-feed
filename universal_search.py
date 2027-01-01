@@ -75,19 +75,19 @@ def build_patterns(domains, all_search_blocks):
 
     return list(dict.fromkeys(attr_selectors)), list(dict.fromkeys(text_patterns))
 
-def build_rule_blocks(domains_prefix, containers, attr_selectors, text_patterns, label):
+def build_rule_blocks(domains_prefix, raw_containers, attr_selectors, text_patterns, label):
     lines = []
     if attr_selectors:
         lines.append(f"! {label} — Batched Native CSS Pre-Paint Rules")
         for group in chunked(attr_selectors, CHUNK_SIZE):
             inner = ", ".join(group)
-            lines.append(f"{domains_prefix}##{containers}:has(:is({inner}))")
+            lines.append(f"{domains_prefix}##{raw_containers}:has(:is({inner})){NOT_SEARCH_WRAPPER}{NOT_SEARCH_BAR}")
         lines.append("")
     if text_patterns:
         lines.append(f"! {label} — Batched Case-Insensitive Text Matching")
         for group in chunked(text_patterns, CHUNK_SIZE):
             joined_regex = "|".join(group)
-            lines.append(f"{domains_prefix}##{containers}:has-text(/({joined_regex})/i)")
+            lines.append(f"{domains_prefix}##{raw_containers}:has-text(/({joined_regex})/i){NOT_SEARCH_WRAPPER}{NOT_SEARCH_BAR}")
         lines.append("")
     return lines
 
@@ -104,7 +104,7 @@ def generate_universal_search(engines, exceptions, attr_selectors, text_patterns
         lines.append(f"@@||{d}^$elemhide")
     lines.append("")
 
-    universal_containers = f":is(article, li, figure, aside, div.snippet, div.image-wrapper, button.image-result, div.news-card, div[data-pos], div[role='button'], div[data-id], div[data-ri], div[data-tbnid], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){NOT_SEARCH_WRAPPER}{NOT_SEARCH_BAR}"
+    universal_containers = ":is(article, li, figure, aside, div.snippet, div.image-wrapper, button.image-result, div.news-card, div[data-pos], div[role='button'], div[data-id], div[data-ri], div[data-tbnid], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result'])"
     lines.extend(
         build_rule_blocks(search_engines, universal_containers, attr_selectors, text_patterns, "Universal Search")
     )
