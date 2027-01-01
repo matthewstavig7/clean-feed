@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04s"
+VERSION = "v1.04r"
 CHUNK_SIZE = 30
 
 def load_lines(filepath):
@@ -27,10 +27,10 @@ def regex_escape(text):
     return re.escape(text).replace("/", r"\/")
 
 def main():
-    domains = sorted(load_lines("domains.txt"))
+    exceptions = sorted({"github.com"} | load_lines("exceptions.txt"))
+    domains = sorted(load_lines("domains.txt") - set(exceptions))
     searches = sorted(load_lines("searches.txt"))
     thirst = sorted(load_lines("thirst_terms.txt"))
-    exceptions = sorted({"github.com"} | load_lines("exceptions.txt"))
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     domain_roots = {d.split(".")[0] for d in domains if len(d.split(".")[0]) >= 5}
@@ -54,7 +54,7 @@ def main():
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
     not_search_bar = ':not(header *, nav *, [role="navigation"] *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, [class*="pagination" i] *, [id*="pagination" i] *, [aria-label*="pagination" i] *, table.AaVjTc *, #navcnt *, #hdtb *, #top_nav *, #b_header *, #hd *, #horizontal-bar *, #sbq-wrap *, .sbx *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *, #fprs *, .spell_orig *, #ofr *, .gL9Hy *, .card-section *, [data-testid="did-you-mean"] *, #info-banners *, [class*="correction" i] *, [class*="altered" i] *)'
     not_search_wrapper = ':not([role="navigation"], [role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [data-testid="mainline"], [id*="searchbox"], [id*="searchform"], [class*="pagination" i], [id*="pagination" i], [aria-label*="pagination" i], table.AaVjTc, #navcnt, #hdtb, #top_nav, #b_header, #hd, #ysch, #horizontal-bar, #doc, #bd, #results, #main, #web, #left, #right, #rso, #center_col, #rcnt, #search, #botstuff, #links_wrapper, #links, .mainline, .results, .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
-    generic_containers = f":is(article, li, figure, aside, div.snippet, div.image-wrapper, div[data-pos], div[role='button'], div[data-id], div[data-ri], div.MjjYud, video-voyager, :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){not_search_wrapper}{not_search_bar}"
+    generic_containers = f":is(article, li, figure, aside, div.snippet, div.image-wrapper, div[data-pos], div[role='button'], div[data-id], div[data-ri], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
         f"! Title: Pure Generic Universal Search Filter ({VERSION})",
