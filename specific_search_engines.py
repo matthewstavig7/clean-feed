@@ -1,8 +1,9 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.MjjYud, video-voyager",
-    "bing.com": "div.mc_vtvc, div.mmlp",
+    "google.com": "div.MjjYud, video-voyager, div.isv-r, div.SoaBEf, div.kp-wholepage",
+    "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
+    "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
     "brave.com": "button.image-result",
 }
