@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.MjjYud, div.g, video-voyager, div.PmEWq, div.sHEJob, div.isv-r, div.SoaBEf",
+    "google.com": 'div.MjjYud:not(html:has(a[aria-current="page"][href*="udm=7"]) div.MjjYud), div.g, video-voyager, div.PmEWq, div.sHEJob, div.isv-r, div.SoaBEf',
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
