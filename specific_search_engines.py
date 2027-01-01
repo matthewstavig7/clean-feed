@@ -34,13 +34,10 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append("")
 
     if "google.com" in engine_set:
-        lines.append("! Specific (google.com) — Short Videos (#rso + #botstuff), Right Sidebar (#rhs) & Infinite Scroll")
+        lines.append("! Specific (google.com) — Right Sidebar (#rhs)")
         for group in chunked(attr_selectors, CHUNK_SIZE):
-            lines.append(f"google.com###rcnt :is({', '.join(group)}):upward(div.MjjYud)")
-            lines.append(f"google.com###rcnt :is({', '.join(group)}):upward(div[data-hveid])")
             lines.append(f"google.com###rhs:has(:is({', '.join(group)}))")
         for group in chunked(text_patterns, CHUNK_SIZE):
-            lines.append(f"google.com###rcnt div.MjjYud:has-text(/({'|'.join(group)})/i):not(:has(#rso, #botstuff))")
             lines.append(f"google.com###rhs:has-text(/({'|'.join(group)})/i)")
 
         lines.append("! Specific (google.com) — Top Query Refinement Pills")
