@@ -16,27 +16,27 @@ def regex_escape(text):
     return re.escape(text).replace("/", r"\/")
 
 def add_token_attrs(attr_list, token, include_labels=True):
-    attr_list.extend([
+    attr_list.extend((
         f'a[href*="{token}" i]',
         f'[data-url*="{token}" i]',
         f'img[src*="{token}" i]',
-    ])
+    ))
     if include_labels:
-        attr_list.extend([
+        attr_list.extend((
             f'[aria-label*="{token}" i]',
             f'img[alt*="{token}" i]',
-        ])
+        ))
 
 def build_patterns(domains, all_search_blocks):
     attr_selectors = []
     text_patterns = []
 
     for d in domains:
-        root_name = d.split(".")[0]
+        root = d.split(".")[0]
         text_patterns.append(regex_escape(d))
         add_token_attrs(attr_selectors, d, include_labels=False)
-        if len(root_name) >= 5:
-            add_token_attrs(attr_selectors, root_name, include_labels=True)
+        if len(root) >= 5:
+            add_token_attrs(attr_selectors, root, include_labels=True)
 
     for term in all_search_blocks:
         parts = term.split()
@@ -45,15 +45,15 @@ def build_patterns(domains, all_search_blocks):
             dot_slug = ".".join(parts)
             text_patterns.append(r".?".join(regex_escape(p) for p in parts))
 
-            for sep in ("-", "_", ".", "x", "+", "%20"):
+            for sep in ("-", "_", ".", "+", "%20"):
                 add_token_attrs(attr_selectors, sep.join(parts), include_labels=False)
             add_token_attrs(attr_selectors, joined, include_labels=True)
 
             for label in (term, dot_slug):
-                attr_selectors.extend([
+                attr_selectors.extend((
                     f'[aria-label*="{label}" i]',
                     f'img[alt*="{label}" i]',
-                ])
+                ))
         elif len(term) >= 5:
             text_patterns.append(f"\\b{regex_escape(term)}\\b")
             add_token_attrs(attr_selectors, term, include_labels=True)
@@ -61,8 +61,8 @@ def build_patterns(domains, all_search_blocks):
     return list(dict.fromkeys(attr_selectors)), list(dict.fromkeys(text_patterns))
 
 def build_rule_blocks(domains_prefix, raw_containers, attr_selectors, text_patterns, label):
-    lines = []
     guard = f"{NOT_SEARCH_WRAPPER}{NOT_SEARCH_BAR}"
+    lines = []
     if attr_selectors:
         lines.append(f"! {label} — Batched Native CSS Pre-Paint Rules")
         for group in chunked(attr_selectors, CHUNK_SIZE):
@@ -76,17 +76,12 @@ def build_rule_blocks(domains_prefix, raw_containers, attr_selectors, text_patte
     return lines
 
 def generate_universal_search(engines, exceptions, attr_selectors, text_patterns):
-    lines = [
+    return [
         "! ==========================================",
         "! UNIVERSAL SEARCH (GENERIC CORE)",
         "! ==========================================",
         "! 1. Website Exceptions",
+        *(f"@@||{d}^{rule}" for d in exceptions for rule in ("$document", "$elemhide")),
+        "",
+        *build_rule_blocks(",".join(engines), UNIVERSAL_CONTAINERS, attr_selectors, text_patterns, "Universal Search"),
     ]
-    for d in exceptions:
-        lines.append(f"@@||{d}^$document")
-        lines.append(f"@@||{d}^$elemhide")
-    lines.append("")
-    lines.extend(
-        build_rule_blocks(",".join(engines), UNIVERSAL_CONTAINERS, attr_selectors, text_patterns, "Universal Search")
-    )
-    return lines
