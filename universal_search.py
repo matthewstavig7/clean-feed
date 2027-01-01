@@ -24,13 +24,11 @@ def build_patterns(domains, all_search_blocks):
             f'a[href*="{d}" i]',
             f'[data-href*="{d}" i]',
             f'[data-url*="{d}" i]',
-            f'a[title*="{d}" i]',
             f'img[src*="{d}" i]',
             f'img[data-src*="{d}" i]',
         ])
         if len(root_name) >= 5:
             attr_selectors.extend([
-                f'a[title*="{root_name}" i]',
                 f'[aria-label*="{root_name}" i]',
                 f'img[alt*="{root_name}" i]',
                 f'img[src*="{root_name}" i]',
@@ -44,51 +42,30 @@ def build_patterns(domains, all_search_blocks):
             under_slug = "_".join(parts)
             dot_slug = ".".join(parts)
             x_slug = "x".join(parts)
-            plus_slug = "+".join(parts)
-            pct_slug = "%20".join(parts)
             joined = "".join(parts)
-            text_patterns.extend([
-                regex_escape(term),
-                regex_escape(joined),
-                regex_escape(under_slug),
-                regex_escape(dot_slug),
-                regex_escape(x_slug),
-            ])
-            attr_selectors.extend([
-                f'a[href*="{spaced_slug}" i]',
-                f'a[href*="{under_slug}" i]',
-                f'a[href*="{dot_slug}" i]',
-                f'a[href*="{x_slug}" i]',
-                f'a[href*="{plus_slug}" i]',
-                f'a[href*="{pct_slug}" i]',
-                f'a[href*="{joined}" i]',
-                f'[data-url*="{spaced_slug}" i]',
-                f'[data-url*="{dot_slug}" i]',
-                f'[data-url*="{x_slug}" i]',
-                f'[data-url*="{joined}" i]',
-                f'a[title*="{term}" i]',
-                f'a[title*="{dot_slug}" i]',
-                f'[aria-label*="{term}" i]',
-                f'[aria-label*="{dot_slug}" i]',
-                f'[aria-label*="{joined}" i]',
-                f'img[alt*="{term}" i]',
-                f'img[alt*="{dot_slug}" i]',
-                f'img[alt*="{joined}" i]',
-                f'img[src*="{spaced_slug}" i]',
-                f'img[src*="{dot_slug}" i]',
-                f'img[src*="{plus_slug}" i]',
-                f'img[src*="{pct_slug}" i]',
-                f'img[src*="{joined}" i]',
-                f'img[data-src*="{spaced_slug}" i]',
-                f'img[data-src*="{joined}" i]',
-            ])
+
+            # Automatically matches ANY single separator character (or none) between words
+            compact_regex = r".?".join(regex_escape(p) for p in parts)
+            text_patterns.append(compact_regex)
+
+            for slug in (spaced_slug, under_slug, dot_slug, x_slug, joined):
+                attr_selectors.extend([
+                    f'a[href*="{slug}" i]',
+                    f'[data-url*="{slug}" i]',
+                    f'img[src*="{slug}" i]',
+                    f'img[data-src*="{slug}" i]',
+                ])
+            for label in (term, dot_slug, joined):
+                attr_selectors.extend([
+                    f'[aria-label*="{label}" i]',
+                    f'img[alt*="{label}" i]',
+                ])
         elif len(term) >= 5:
             escaped_term = regex_escape(term)
             text_patterns.append(f"\\b{escaped_term}\\b")
             attr_selectors.extend([
                 f'a[href*="{term}" i]',
                 f'[data-url*="{term}" i]',
-                f'a[title*="{term}" i]',
                 f'[aria-label*="{term}" i]',
                 f'img[alt*="{term}" i]',
                 f'img[src*="{term}" i]',
@@ -103,7 +80,7 @@ def build_rule_blocks(domains_prefix, containers, attr_selectors, text_patterns,
         lines.append(f"! {label} — Batched Native CSS Pre-Paint Rules")
         for group in chunked(attr_selectors, CHUNK_SIZE):
             inner = ", ".join(group)
-            lines.append(f"{domains_prefix}##{containers}:has(:is({inner}){NOT_SEARCH_BAR})")
+            lines.append(f"{domains_prefix}##{containers}:has(:is({inner}))")
         lines.append("")
     if text_patterns:
         lines.append(f"! {label} — Batched Case-Insensitive Text Matching")
