@@ -34,14 +34,14 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append("")
 
     if "google.com" in engine_set:
-        lines.append("! Specific (google.com) — All-Tab Result Blocks (Skipped on Images udm=2 & Videos udm=7)")
+        lines.append("! Specific (google.com) — Single Result Blocks (Never hides outer Video/Image grids)")
         lines.extend(
             build_rule_blocks(
                 "google.com",
-                'div.MjjYud:not(html:has(a[aria-current="page"][href*="udm=2"], a[aria-current="page"][href*="udm=7"]) div.MjjYud)',
+                "div.MjjYud:not(:has(div.PmEWq, div.isv-r, div.eA0Zlc, video-voyager))",
                 attr_selectors,
                 text_patterns,
-                "Specific (google.com All-Tab)",
+                "Specific (google.com Single Blocks)",
             )
         )
 
