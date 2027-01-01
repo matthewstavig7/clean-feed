@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04q"
+VERSION = "v1.04r"
 CHUNK_SIZE = 30
 
 def load_lines(filepath):
@@ -22,6 +22,9 @@ def write_file(filepath, lines):
 def chunked(items, size):
     for i in range(0, len(items), size):
         yield items[i : i + size]
+
+def regex_escape(text):
+    return re.escape(text).replace("/", r"\/")
 
 def main():
     domains = sorted(load_lines("domains.txt"))
@@ -72,7 +75,7 @@ def main():
     # A2. Blocked Domains
     for d in domains:
         root_name = d.split(".")[0]
-        text_patterns.append(re.escape(d))
+        text_patterns.append(regex_escape(d))
         attr_selectors.extend([
             f'a[href*="{d}" i]',
             f'[data-href*="{d}" i]',
@@ -99,8 +102,8 @@ def main():
             plus_slug = "+".join(parts)
             pct_slug = "%20".join(parts)
             joined = "".join(parts)
-            text_patterns.append(re.escape(term))
-            text_patterns.append(re.escape(joined))
+            text_patterns.append(regex_escape(term))
+            text_patterns.append(regex_escape(joined))
             attr_selectors.extend([
                 f'a[href*="{spaced_slug}" i]',
                 f'a[href*="{under_slug}" i]',
@@ -122,7 +125,7 @@ def main():
                 f'img[data-src*="{joined}" i]',
             ])
         elif len(term) >= 5:
-            escaped_term = re.escape(term)
+            escaped_term = regex_escape(term)
             text_patterns.append(f"\\b{escaped_term}\\b")
             attr_selectors.extend([
                 f'a[href*="{term}" i]',
