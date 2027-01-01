@@ -1,9 +1,15 @@
 import os
 from datetime import datetime, timezone
 from universal_search import build_patterns, generate_universal_search
-# from specific_search_engines import generate_specific_search_engines
+from specific_search_engines import generate_specific_search_engines
 
-VERSION = "v1.06-partA"
+BASE_VERSION = "v1.06"
+
+def get_version():
+    run_num = os.getenv("GITHUB_RUN_NUMBER")
+    if run_num:
+        return f"{BASE_VERSION}.{run_num}"
+    return f"{BASE_VERSION}-local"
 
 DEFAULT_ENGINES = [
     "google.com",
@@ -43,6 +49,7 @@ def write_file(filepath, lines):
         f.write("\n".join(lines))
 
 def main():
+    version = get_version()
     engines = load_ordered_lines("engines.txt", DEFAULT_ENGINES)
     exceptions = sorted({"github.com"} | load_lines("exceptions.txt"))
     domains = sorted(load_lines("domains.txt") - set(exceptions))
@@ -58,8 +65,8 @@ def main():
 
     # --- OUTPUT 1: Pure DNS Blocklist for AdGuard Home ---
     dns_lines = [
-        f"! Title: Custom AdGuard Home Domain Blocklist ({VERSION})",
-        f"! Version: {VERSION} (Built: {built_at})",
+        f"! Title: Custom AdGuard Home Domain Blocklist ({version})",
+        f"! Version: {version} (Built: {built_at})",
         "! Expires: 12 hours",
         f"! Total Domains: {len(domains)}",
         "",
@@ -67,17 +74,17 @@ def main():
     ]
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Browser Cosmetic Filter (Part A Only) ---
+    # --- OUTPUT 2: Browser Cosmetic Filter (Universal + Specific) ---
     attr_selectors, text_patterns = build_patterns(domains, all_search_blocks)
 
     browser_lines = [
-        f"! Title: Universal Content & Search Filter ({VERSION})",
-        f"! Version: {VERSION} (Built: {built_at})",
+        f"! Title: Universal Content & Search Filter ({version})",
+        f"! Version: {version} (Built: {built_at})",
         "! Expires: 12 hours",
         f"! Engines: {len(engines)} | Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
         *generate_universal_search(engines, exceptions, attr_selectors, text_patterns),
-        # *generate_specific_search_engines(engines, attr_selectors, text_patterns),
+        *generate_specific_search_engines(engines, attr_selectors, text_patterns),
     ]
     write_file("filters.txt", browser_lines)
 
