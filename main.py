@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from universal_search import build_patterns, generate_universal_search
 from specific_search_engines import generate_specific_search_engines
 
-BASE_VERSION = "v1.06"
+BASE_VERSION = "v1.07"
 
 def get_version():
     run_num = os.getenv("GITHUB_RUN_NUMBER")
