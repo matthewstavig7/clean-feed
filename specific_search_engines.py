@@ -48,14 +48,7 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
             lines.append(f"google.com##{google_pill_target}:is({', '.join(group)})")
         for group in chunked(text_patterns, CHUNK_SIZE):
             lines.append(f"google.com##{google_pill_target}:has-text(/({'|'.join(group)})/i)")
-
-        lines.extend([
-            "! Specific (google.com) — Hide Duplicate DMCA / Lumen Notices on Infinite Scroll",
-            'google.com##a[href*="lumendatabase.org"]:upward(div[data-hveid])',
-            'google.com##a[href*="lumendatabase.org"]:upward(div.MjjYud)',
-            'google.com###ofr',
-            "",
-        ])
+        lines.append("")
 
     if "ecosia.org" in engine_set:
         lines.extend([
