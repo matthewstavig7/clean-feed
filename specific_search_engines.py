@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": 'div.MjjYud:not(html:has(a[aria-current="page"][href*="udm=7"]) div.MjjYud), div.g, video-voyager, div.PmEWq, div.sHEJob, div.isv-r, div.SoaBEf',
+    "google.com": "div.g, video-voyager, div.PmEWq, div.sHEJob, div.isv-r, div.eA0Zlc, div.SoaBEf",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
@@ -34,6 +34,17 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append("")
 
     if "google.com" in engine_set:
+        lines.append("! Specific (google.com) — All-Tab Result Blocks (Skipped on Images udm=2 & Videos udm=7)")
+        lines.extend(
+            build_rule_blocks(
+                "google.com",
+                'div.MjjYud:not(html:has(a[aria-current="page"][href*="udm=2"], a[aria-current="page"][href*="udm=7"]) div.MjjYud)',
+                attr_selectors,
+                text_patterns,
+                "Specific (google.com All-Tab)",
+            )
+        )
+
         lines.append("! Specific (google.com) — Top Query Refinement Pills")
         google_pill_target = ':is(#hdtb, #top_nav, #extabar, #appbar) a[href*="/search?q="]:not([role="tab"])'
         for group in chunked(attr_selectors, CHUNK_SIZE):
