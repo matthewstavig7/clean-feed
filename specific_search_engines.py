@@ -32,10 +32,13 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
             lines.append(f"{chip_prefix}##li.chip:has-text(/({'|'.join(group)})/i)")
         lines.append("")
 
-    if "google.com" in engine_set and text_patterns:
+    if "google.com" in engine_set:
         lines.append("! Specific (google.com) — Top Query Refinement Pills")
+        google_pill_target = ':is(#hdtb, #top_nav, #extabar, #appbar) a[href*="/search?q="]:not([role="tab"])'
+        for group in chunked(attr_selectors, CHUNK_SIZE):
+            lines.append(f"google.com##{google_pill_target}:is({', '.join(group)})")
         for group in chunked(text_patterns, CHUNK_SIZE):
-            lines.append(f'google.com##:is(div[role="listitem"], a.dg6jd, div.zItAnd):has-text(/({"|".join(group)})/i)')
+            lines.append(f"google.com##{google_pill_target}:has-text(/({'|'.join(group)})/i)")
         lines.append("")
 
     if "ecosia.org" in engine_set:
