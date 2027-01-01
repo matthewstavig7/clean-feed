@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime, timezone
 
-VERSION = "v1.04s"
+VERSION = "v1.04t"
 CHUNK_SIZE = 30
 
 def load_lines(filepath):
@@ -47,12 +47,13 @@ def main():
     ]
     write_file("dns_blocklist.txt", dns_lines)
 
-    # --- OUTPUT 2: Optimized Generic Universal Search Filter (Part A — Sitelinks & Sublinks Fix) ---
+    # --- OUTPUT 2: Optimized Generic Universal Search Filter (Part A — Leaf Sitelink Fix) ---
     search_engines = "google.com,bing.com,duckduckgo.com,brave.com,yahoo.com,startpage.com,ecosia.org"
     not_search_bar = ':not(header *, nav *, [role="navigation"] *, form *, [role="search"] *, [role="combobox"] *, [role="listbox"] *, [role="option"] *, .acp-wrap *, .acp *, [class*="autocomplete"] *, [id*="dropdown"] *, [data-testid*="autocomplete"] *, [data-testid*="search"] *, [id*="searchbox"] *, [id*="searchform"] *, [class*="pagination" i] *, [id*="pagination" i] *, [aria-label*="pagination" i] *, table.AaVjTc *, #navcnt *, #hdtb *, #top_nav *, #b_header *, #hd *, #horizontal-bar *, #sbq-wrap *, .sbx *, div.L3eUgb *, div.o3j99 *, div.RNNXgb *, div.aajZCb *, #header_wrapper *, #search_wrapper *, div.header-wrap *, #fprs *, .spell_orig *, #ofr *, .gL9Hy *, .card-section *, [data-testid="did-you-mean"] *, #info-banners *, [class*="correction" i] *, [class*="altered" i] *)'
     not_search_wrapper = ':not([role="navigation"], [role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [data-testid="mainline"], [id*="searchbox"], [id*="searchform"], [class*="pagination" i], [id*="pagination" i], [aria-label*="pagination" i], table.AaVjTc, #navcnt, #hdtb, #top_nav, #b_header, #hd, #ysch, #horizontal-bar, #doc, #bd, #results, #main, #web, #left, #right, #rso, #center_col, #rcnt, #search, #botstuff, #links_wrapper, #links, .mainline, .results, .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
-    # Includes tr, div.sld, and div.usJj9c so Google sitelink sub-rows and "More results from..." links are hidden cleanly
     generic_containers = f":is(article, li, tr, figure, aside, div.sld, div.usJj9c, div.snippet, div.image-wrapper, div[data-pos], div[role='button'], div[data-id], div[data-ri], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){not_search_wrapper}{not_search_bar}"
+    # Leaf containers (no nested divs) safely catch Google sitelink rows & "More results from..." without ever touching outer wrappers
+    attr_containers = f":is(article, li, tr, figure, aside, div:not(:has(div)), div.sld, div.usJj9c, div.snippet, div.image-wrapper, div[data-pos], div[role='button'], div[data-id], div[data-ri], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){not_search_wrapper}{not_search_bar}"
 
     browser_lines = [
         f"! Title: Pure Generic Universal Search Filter ({VERSION})",
@@ -142,7 +143,7 @@ def main():
         browser_lines.append("! A2. Batched Native CSS Pre-Paint Rules")
         for group in chunked(attr_selectors, CHUNK_SIZE):
             inner = ", ".join(group)
-            browser_lines.append(f"{search_engines}##{generic_containers}:has(:is({inner}){not_search_bar})")
+            browser_lines.append(f"{search_engines}##{attr_containers}:has(:is({inner}){not_search_bar})")
         browser_lines.append("")
 
     if text_patterns:
