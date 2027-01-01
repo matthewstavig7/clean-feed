@@ -1,5 +1,5 @@
-! Title: Universal Content & Search Filter (v1.07.146)
-! Version: v1.07.146 (Built: 2027-01-01 21:26 UTC)
+! Title: Universal Content & Search Filter (v1.07.147)
+! Version: v1.07.147 (Built: 2027-01-01 21:31 UTC)
 ! Expires: 12 hours
 ! Engines: 7 | Domains: 8 | Searches: 2 | Thirst Terms: 8
 
@@ -132,10 +132,6 @@ google.com##:is(#hdtb, #top_nav, #extabar, #appbar) a[href*="/search?q="]:not([r
 google.com##:is(#hdtb, #top_nav, #extabar, #appbar) a[href*="/search?q="]:not([role="tab"]):is([data-url*="thirst-traps" i], img[src*="thirst-traps" i], a[href*="thirst_traps" i], [data-url*="thirst_traps" i], img[src*="thirst_traps" i], a[href*="thirst.traps" i], [data-url*="thirst.traps" i], img[src*="thirst.traps" i], a[href*="thirst+traps" i], a[href*="thirst%20traps" i], a[href*="thirsttraps" i], [data-url*="thirsttraps" i], img[src*="thirsttraps" i], [aria-label*="thirsttraps" i], img[alt*="thirsttraps" i], [aria-label*="thirst traps" i], img[alt*="thirst traps" i], [aria-label*="thirst.traps" i], img[alt*="thirst.traps" i], a[href*="wardrobe-malfunction" i], [data-url*="wardrobe-malfunction" i], img[src*="wardrobe-malfunction" i], a[href*="wardrobe_malfunction" i], [data-url*="wardrobe_malfunction" i], img[src*="wardrobe_malfunction" i], a[href*="wardrobe.malfunction" i], [data-url*="wardrobe.malfunction" i], img[src*="wardrobe.malfunction" i], a[href*="wardrobe+malfunction" i], a[href*="wardrobe%20malfunction" i])
 google.com##:is(#hdtb, #top_nav, #extabar, #appbar) a[href*="/search?q="]:not([role="tab"]):is(a[href*="wardrobemalfunction" i], [data-url*="wardrobemalfunction" i], img[src*="wardrobemalfunction" i], [aria-label*="wardrobemalfunction" i], img[alt*="wardrobemalfunction" i], [aria-label*="wardrobe malfunction" i], img[alt*="wardrobe malfunction" i], [aria-label*="wardrobe.malfunction" i], img[alt*="wardrobe.malfunction" i])
 google.com##:is(#hdtb, #top_nav, #extabar, #appbar) a[href*="/search?q="]:not([role="tab"]):has-text(/(aznude\.com|chaturbate\.com|fansly\.com|loyalfans\.com|manyvids\.com|onlyfans\.com|sheeshfans\.com|stripchat\.com|adriana.?chechik|bikini.?haul|boudoir.?shoot|micro.?bikini|see.?through.?try.?on|\bsoftcore\b|sophie.?rain|thirst.?trap|thirst.?traps|wardrobe.?malfunction)/i)
-! Specific (google.com) — Hide Duplicate DMCA / Lumen Notices on Infinite Scroll
-google.com##a[href*="lumendatabase.org"]:upward(div[data-hveid])
-google.com##a[href*="lumendatabase.org"]:upward(div.MjjYud)
-google.com###ofr
 
 ! Specific (ecosia.org) — Prevent surviving flex image tiles from stretching giant
 ecosia.org##article.image-feed__item:style(flex-grow: 0 !important; max-width: 280px !important;)
