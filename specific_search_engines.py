@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.MjjYud, video-voyager, div.isv-r, div.SoaBEf, div.kp-wholepage, div.kp-wholepage-osrp, div.osrp-blk, div.I6TXqe, div[data-attrid], div.wx62f, div.YzCcne, div.M8OgIe, div.hdzaWe, div.AJLUJb, div.s75CSd, div.oIk2Cb, #jOAHU, div.A6K0A",
+    "google.com": "div.MjjYud, video-voyager, div.isv-r, div.SoaBEf, div.kp-wholepage, div.kp-wholepage-osrp, div.osrp-blk, div.I6TXqe, div[data-attrid], div.wx62f, div.YzCcne, div.M8OgIe, div.hdzaWe, div.AJLUJb, div.s75CSd, div.oIk2Cb",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
@@ -51,7 +51,9 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
 
         lines.extend([
             "! Specific (google.com) — Hide Duplicate DMCA / Lumen Notices on Infinite Scroll",
-            'google.com##a[href*="lumendatabase.org"]:upward(3)',
+            'google.com##a[href*="lumendatabase.org"]:upward(div[data-hveid])',
+            'google.com##a[href*="lumendatabase.org"]:upward(div.MjjYud)',
+            'google.com###ofr',
             "",
         ])
 
