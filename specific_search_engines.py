@@ -3,7 +3,7 @@ from universal_search import NOT_SEARCH_BAR, NOT_SEARCH_WRAPPER, build_rule_bloc
 SPECIFIC_ENGINE_CONTAINERS = {
     "google.com": "div.MjjYud, video-voyager",
     "bing.com": "div.mc_vtvc, div.mmlp",
-    "startpage.com": "div.result, div.w-gl__result, div.image-container",
+    "startpage.com": "div.result, div.w-gl__result, div.image-container, div.glider-slide",
 }
 
 def generate_specific_search_engines(engines, attr_selectors, text_patterns):
