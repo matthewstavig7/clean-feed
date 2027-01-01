@@ -44,7 +44,6 @@ def build_patterns(domains, all_search_blocks):
             x_slug = "x".join(parts)
             joined = "".join(parts)
 
-            # Automatically matches ANY single separator character (or none) between words
             compact_regex = r".?".join(regex_escape(p) for p in parts)
             text_patterns.append(compact_regex)
 
@@ -103,7 +102,7 @@ def generate_universal_search(engines, exceptions, attr_selectors, text_patterns
         lines.append(f"@@||{d}^$elemhide")
     lines.append("")
 
-    universal_containers = f":is(article, li, figure, aside, div.snippet, div.image-wrapper, button.image-result, div.news-card, div[data-pos], div[role='button'], div[data-id], div[data-ri], div[data-tbnid], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){NOT_SEARCH_WRAPPER}{NOT_SEARCH_BAR}"
+    universal_containers = f":is(article, li, figure, aside, div.snippet, div.image-wrapper, button, a[href*='q='], div.news-card, div[data-pos], div[role='button'], div[data-id], div[data-ri], div[data-tbnid], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result']){NOT_SEARCH_WRAPPER}{NOT_SEARCH_BAR}"
     lines.extend(
         build_rule_blocks(search_engines, universal_containers, attr_selectors, text_patterns, "Universal Search")
     )
