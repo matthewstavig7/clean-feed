@@ -1,12 +1,10 @@
 name: Auto-Update Filter Lists
 on:
   push:
+    branches: [ main ]
     paths:
-      - 'domains.txt'
-      - 'searches.txt'
-      - 'thirst_terms.txt'
-      - 'exceptions.txt'
-      - 'main.py'
+      - '*.txt'
+      - '*.py'
   schedule:
     - cron: '0 */12 * * *'
   workflow_dispatch:
