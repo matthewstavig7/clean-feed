@@ -6,7 +6,7 @@ NOT_SEARCH_BAR = ':not(header *, nav *, [role="navigation"] *, form *, [role="se
 
 NOT_SEARCH_WRAPPER = ':not([role="navigation"], [role="search"], [role="combobox"], [role="listbox"], [role="option"], [class*="autocomplete"], [id*="dropdown"], [data-testid*="autocomplete"], [data-testid*="search"], [data-testid="mainline"], [id*="searchbox"], [id*="searchform"], [class*="pagination" i], [id*="pagination" i], [aria-label*="pagination" i], table.AaVjTc, #navcnt, #hdtb, #top_nav, #b_header, #hd, #ysch, #horizontal-bar, #doc, #bd, #results, #main, #web, #left, #right, #rso, #center_col, #rcnt, #search, #botstuff, #links_wrapper, #links, .mainline, .results, .acp-wrap, div.L3eUgb, div.o3j99, div.RNNXgb, div.aajZCb, #header_wrapper, #search_wrapper, div.header-wrap, div.site-wrapper, div#react-layout)'
 
-UNIVERSAL_CONTAINERS = ":is(article, li, figure, aside, div.snippet, div.image-wrapper, button.image-result, div.news-card, div.tile, div[data-pos], div[role='button'], div[data-ri], :is(#search, #rcnt) div[data-hveid]:not(:has(div[data-hveid])), div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result'])"
+UNIVERSAL_CONTAINERS = ":is(article, li, figure, aside, div.snippet, div.image-wrapper, button.image-result, div.news-card, div.tile, div[data-pos], div[role='button'], div[data-ri], div[data-testid='result'], div[data-testid='image-result'], div[data-testid='video-result'])"
 
 def chunked(items, size=CHUNK_SIZE):
     for i in range(0, len(items), size):
