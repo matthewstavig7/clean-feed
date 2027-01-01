@@ -34,12 +34,13 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append("")
 
     if "google.com" in engine_set:
-        lines.append("! Specific (google.com) — Short Videos, Right Sidebar (#rhs) & Infinite Scroll")
+        lines.append("! Specific (google.com) — Short Videos (#rso + #botstuff), Right Sidebar (#rhs) & Infinite Scroll")
         for group in chunked(attr_selectors, CHUNK_SIZE):
-            lines.append(f"google.com###rso :is({', '.join(group)}):upward(div[data-hveid])")
+            lines.append(f"google.com###rcnt :is({', '.join(group)}):upward(div.MjjYud)")
+            lines.append(f"google.com###rcnt :is({', '.join(group)}):upward(div[data-hveid])")
             lines.append(f"google.com###rhs:has(:is({', '.join(group)}))")
         for group in chunked(text_patterns, CHUNK_SIZE):
-            lines.append(f"google.com###rso div[data-hveid]:has-text(/({'|'.join(group)})/i):not(:has(#rso))")
+            lines.append(f"google.com###rcnt div.MjjYud:has-text(/({'|'.join(group)})/i):not(:has(#rso, #botstuff))")
             lines.append(f"google.com###rhs:has-text(/({'|'.join(group)})/i)")
 
         lines.append("! Specific (google.com) — Top Query Refinement Pills")
@@ -48,7 +49,12 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
             lines.append(f"google.com##{google_pill_target}:is({', '.join(group)})")
         for group in chunked(text_patterns, CHUNK_SIZE):
             lines.append(f"google.com##{google_pill_target}:has-text(/({'|'.join(group)})/i)")
-        lines.append("")
+
+        lines.extend([
+            "! Specific (google.com) — Collapse empty masonry slots on Short Videos",
+            'google.com##html:has(a[aria-current="page"][href*="udm=39"]) #rcnt div.MjjYud:style(grid-row: auto !important; margin-top: 0 !important;)',
+            "",
+        ])
 
     if "ecosia.org" in engine_set:
         lines.extend([
