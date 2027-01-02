@@ -1,7 +1,7 @@
 import os
 from datetime import datetime, timezone
 from universal_search import build_patterns, generate_universal_search
-# from specific_search_engines import generate_specific_search_engines
+from specific_search_engines import generate_specific_search_engines
 
 BASE_VERSION = "v1.07"
 
