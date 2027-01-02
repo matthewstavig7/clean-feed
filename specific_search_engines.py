@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.g, video-voyager, div.PmEWq, div.sHEJob",
+    "google.com": "div.g",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
@@ -34,20 +34,16 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append("")
 
     if "google.com" in engine_set:
-        lines.append("! Specific (google.com) — Single Result Blocks (Excludes AI Overview & Multi-Video Shelves)")
+        lines.append("! Specific (google.com) — All Tab Result Blocks (Excludes AI Overview)")
         lines.extend(
             build_rule_blocks(
                 "google.com",
-                'div.MjjYud:not(:has(#eFM0qc, [data-attrid*="ai_overview"], [jsname="N760b"], video-voyager, div.PmEWq))',
+                'div.MjjYud:not(:has(#eFM0qc, [data-attrid*="ai_overview"], [jsname="N760b"]))',
                 attr_selectors,
                 text_patterns,
                 "Specific (google.com All Blocks)",
             )
         )
-
-        lines.append("! Specific (google.com) — Suppress infinite-scroll batches at 0ms when 100% of Page 1 Videos are hidden")
-        lines.append('google.com###botstuff:not(:has(video-voyager:not([style*="display: none"]), div.PmEWq:not([style*="display: none"])))')
-        lines.append("")
 
     if "ecosia.org" in engine_set:
         lines.extend([
