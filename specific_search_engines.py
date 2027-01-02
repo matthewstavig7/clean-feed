@@ -38,7 +38,7 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.extend(
             build_rule_blocks(
                 "google.com",
-                "div.MjjYud:not(:has(div.PmEWq, div.cvP2Ce, div.isv-r, div.eA0Zlc, video-voyager, [data-tbnid]))",
+                "div.MjjYud:not(:has(div.PmEWq, div.cvP2Ce, div.isv-r, div.eA0Zlc, video-voyager))",
                 attr_selectors,
                 text_patterns,
                 "Specific (google.com Single Blocks)",
