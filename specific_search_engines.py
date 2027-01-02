@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.g, video-voyager, div.PmEWq",
+    "google.com": "div.g, video-voyager, div.PmEWq, div.sHEJob",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
@@ -44,6 +44,10 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
                 "Specific (google.com All Blocks)",
             )
         )
+
+        lines.append("! Specific (google.com) — Suppress infinite-scroll batches at 0ms when 100% of Page 1 Videos are hidden")
+        lines.append('google.com###botstuff:not(:has(video-voyager:not([style*="display: none"]), div.PmEWq:not([style*="display: none"])))')
+        lines.append("")
 
     if "ecosia.org" in engine_set:
         lines.extend([
