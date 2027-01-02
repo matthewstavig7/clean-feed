@@ -84,7 +84,7 @@ def main():
         f"! Engines: {len(engines)} | Domains: {len(domains)} | Searches: {len(searches)} | Thirst Terms: {len(thirst)}",
         "",
         *generate_universal_search(engines, exceptions, attr_selectors, text_patterns),
-        # *generate_specific_search_engines(engines, attr_selectors, text_patterns),
+        *generate_specific_search_engines(engines, attr_selectors, text_patterns),
     ]
     write_file("filters.txt", browser_lines)
 
