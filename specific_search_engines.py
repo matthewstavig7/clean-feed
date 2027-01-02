@@ -1,7 +1,7 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.g",
+    "google.com": "div.g, video-voyager, div.PmEWq",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
@@ -34,11 +34,11 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.append("")
 
     if "google.com" in engine_set:
-        lines.append("! Specific (google.com) — All Tab Organic Result Blocks (Excludes AI Overview)")
+        lines.append("! Specific (google.com) — Single Result Blocks (Excludes AI Overview & Multi-Video Shelves)")
         lines.extend(
             build_rule_blocks(
                 "google.com",
-                'div.MjjYud:not(:has(#eFM0qc, [data-attrid*="ai_overview"], [jsname="N760b"]))',
+                'div.MjjYud:not(:has(#eFM0qc, [data-attrid*="ai_overview"], [jsname="N760b"], video-voyager, div.PmEWq))',
                 attr_selectors,
                 text_patterns,
                 "Specific (google.com All Blocks)",
