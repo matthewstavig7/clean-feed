@@ -1,11 +1,10 @@
 from universal_search import CHUNK_SIZE, build_rule_blocks, chunked
 
 SPECIFIC_ENGINE_CONTAINERS = {
-    "google.com": "div.g, div.tF2Cxc, div.mnr-c, g-scrolling-carousel, a.rl_item",
+    "google.com": "div.g",
     "bing.com": "div.mc_vtvc, div.mmlp, div.na_cnt, div.b_rs",
     "duckduckgo.com": "div.tile--vid",
     "startpage.com": "div.result, div.w-gl__result, div.image-container",
-    "brave.com": "button.image-result",
 }
 
 def generate_specific_search_engines(engines, attr_selectors, text_patterns):
@@ -14,7 +13,7 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
     chip_engines = [eng for eng in ("ecosia.org", "bing.com") if eng in engine_set]
 
     lines = []
-    if active or chip_engines or "ecosia.org" in engine_set:
+    if active or chip_engines or any(e in engine_set for e in ("google.com", "brave.com", "ecosia.org")):
         lines.extend([
             "! ==========================================",
             "! SPECIFIC SEARCH ENGINES (CUSTOM CONTAINERS)",
@@ -25,6 +24,14 @@ def generate_specific_search_engines(engines, attr_selectors, text_patterns):
         lines.extend(
             build_rule_blocks(eng, f":is({raw_selectors})", attr_selectors, text_patterns, f"Specific ({eng})")
         )
+
+    if "brave.com" in engine_set:
+        lines.append("! Specific (brave.com) — Image Cards (checks inner attributes + visible metadata)")
+        for group in chunked(attr_selectors, CHUNK_SIZE):
+            lines.append(f"brave.com##button.image-result:has({', '.join(group)})")
+        for group in chunked(text_patterns, CHUNK_SIZE):
+            lines.append(f"brave.com##button.image-result:has-text(/({'|'.join(group)})/i)")
+        lines.append("")
 
     if chip_engines and text_patterns:
         chip_prefix = ",".join(chip_engines)
